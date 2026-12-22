@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bimora.netlify.app/sitemap.xml
