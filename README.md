@@ -43,7 +43,7 @@ bimora-website/
 ## Tính năng chính
 
 - Mục **Ngoại truyện Wonderlandia**: 6 sản phẩm sưu tầm sắp ra mắt, tranh SVG có chuyển động, truyện ngắn song ngữ, đăng ký nhận tin khi mở bán (Netlify Forms).
-- Trò chơi **Chạm để nghe màu**: chơi cùng ZUMI (chuông, gió, mưa, chim) hoặc cùng Karou (bóng nảy, máy bay giấy, trống, đồng hồ); âm thanh tạo bằng Web Audio, mỗi âm thanh hoá thành một màu, Karou nhún nhảy và hiện chữ tượng thanh.
+- Trò chơi **Chạm để nghe màu**: sân khấu nhỏ với 8 màn diễn. ZUMI: chuông rơi xuống đung đưa và vòng quỹ đạo quay, gió thổi lá bay làm ZUMI nghiêng, mây đổ mưa màu rồi hiện cầu vồng, chim bay đến đậu và hót. Karou: bóng nảy rồi bị đá bay, ném máy bay giấy nhào lộn để lại vệt màu, đánh trống làm sân khấu rung và pháo giấy bung, ngủ gật theo tiếng đồng hồ rồi bật dậy khi chuông reng. Âm thanh tạo bằng Web Audio; có **Bản nhạc màu** ghi lại tối đa 12 lần chạm và phát lại cả màn biểu diễn.
 - Hộp chat **Hỏi ZUMI**: dùng Claude qua Netlify Function và AI Gateway khi web được deploy từ GitHub; nếu chưa có AI thì tự trả lời theo dữ liệu shop (gợi ý quà theo tuổi, giá, giao hàng, đổi trả, blind box, nhân vật).
 - Đầu trang có hạt sáng bay, câu hỏi “What if…?” đổi liên tục, dải chữ chạy.
 
