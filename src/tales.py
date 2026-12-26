@@ -38,7 +38,7 @@ SCENES = {
 <g fill="#fff" opacity=".9"><ellipse cx="250" cy="372" rx="60" ry="20"/><ellipse cx="292" cy="358" rx="40" ry="18"/><ellipse cx="210" cy="380" rx="40" ry="14"/></g>
 <polygon points="26,334 92,282 158,334" fill="#3A2F6B"/><rect x="42" y="332" width="100" height="70" fill="#4A3F80"/>
 <rect x="80" y="346" width="26" height="26" rx="3" fill="#FFD98A" class="glow"/><path d="M93 346v26M80 359h26" stroke="#4A3F80" stroke-width="2"/>
-<g class="fly"><use href="#bz-zumi" transform="translate(210 190) scale(1.2)"/><use href="#bz-karou" transform="translate(166 214) scale(.5)"/></g>
+<g class="fly"><image href="assets/c/zumi.webp" x="128" y="118" width="168" height="146" preserveAspectRatio="xMidYMax meet"/><image href="assets/c/k-front.webp" x="140" y="128" width="40" height="84" preserveAspectRatio="xMidYMax meet"/></g>
 <use href="#bz-spark" fill="#FFC94D" transform="translate(70 90) scale(.8)" class="tw"/>''',
 
 'door': f'''<rect width="320" height="400" fill="#2B2340"/>
@@ -51,13 +51,13 @@ SCENES = {
 {''.join(f'<circle class="tw" cx="{58+i*20.4}" cy="{80+50*(1-((i-5)/5)**2)*0.98:.1f}" r="4" fill="{c}" style="animation-delay:{i*.2:.1f}s"/>' for i, c in enumerate(['#FFC94D','#9FD8DC','#F07A6A','#B9A3E3']*3) if i < 11)}
 <circle cx="160" cy="215" r="58" fill="#FFE9A8" opacity=".25" class="glow"/>
 <path d="M126 252V210a34 34 0 0 1 68 0V252Z" fill="#FFE9A8"/><path d="M134 252V212a26 26 0 0 1 52 0V252Z" fill="#FFF6D8"/>
-<use href="#bz-zumi" transform="translate(160 214) scale(.36)" class="peek"/>
-<use href="#bz-karou" transform="translate(160 372) scale(.62)"/>''',
+<image class="peek" href="assets/c/zumi.webp" x="134" y="192" width="52" height="46" preserveAspectRatio="xMidYMax meet"/>
+<image href="assets/c/k-back.webp" x="126" y="282" width="68" height="124" preserveAspectRatio="xMidYMax meet"/>''',
 
 'globe': f'''<rect width="320" height="400" fill="#EDE4FB"/>
 <circle cx="160" cy="200" r="112" fill="#fff" opacity=".55"/>
 <ellipse cx="160" cy="286" rx="86" ry="18" fill="#DCD0F3"/>
-<use href="#bz-karou" transform="translate(160 292) scale(.72)"/>
+<image href="assets/c/k-front.webp" x="125" y="176" width="70" height="118" preserveAspectRatio="xMidYMax meet"/>
 <circle cx="160" cy="132" r="22" fill="#FFF3C4" opacity=".7" class="glow"/><ellipse cx="160" cy="132" rx="9" ry="11" fill="#FFC94D"/>
 {''.join(f'<circle class="rise" cx="{x}" cy="{y}" r="{r}" fill="{c}" style="animation-delay:{d}s"/>' for x, y, r, c, d in [(100,260,4,'#F07A6A',0),(130,230,3,'#9FD8DC',.5),(196,250,4,'#B9A3E3',1),(220,220,3,'#FFC94D',1.5),(118,190,3,'#B9A3E3',.8),(206,180,3.5,'#F07A6A',2),(150,170,2.5,'#9FD8DC',1.2),(180,210,3,'#FFC94D',.3),(90,220,2.5,'#9FD8DC',2.4),(234,260,3,'#F07A6A',1.8)])}
 <circle cx="160" cy="200" r="112" fill="none" stroke="#fff" stroke-width="5"/><path d="M98 120a90 90 0 0 1 60-34" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>
@@ -68,16 +68,14 @@ SCENES = {
 <rect width="320" height="400" fill="url(#tg4)"/>
 {''.join(f'<path class="fall" d="M{x} {y}q5 8 0 12q-5-4 0-12z" fill="{c}" style="animation-delay:{d}s"/>' for x, y, c, d in [(40,40,'#9FD8DC',0),(90,90,'#F07A6A',.6),(250,60,'#FFC94D',1.2),(290,140,'#B9A3E3',.3),(30,170,'#FFC94D',1.6),(220,30,'#9FD8DC',.9),(150,50,'#B9A3E3',1.9),(270,230,'#F07A6A',.4),(60,250,'#B9A3E3',1.1),(300,300,'#9FD8DC',1.4)])}
 <rect x="40" y="350" width="240" height="50" fill="#6C6A9E"/><rect x="70" y="326" width="180" height="26" fill="#7C7AAE"/>
-<use href="#bz-karou" transform="translate(130 330) scale(.78)"/>
-<path d="M64 228Q130 150 196 228Z" fill="#FFD43B"/><path d="M64 228q11-10 22 0q11-10 22 0q11-10 22 0q11-10 22 0q11-10 22 0q11-10 22 0" fill="#F2BC1B"/>
-<path d="M130 228v62q0 8 8 8" stroke="#8A6A2A" stroke-width="3" fill="none"/>
-<g class="fly"><use href="#bz-zumi" transform="translate(246 210) scale(.62)"/></g>
+<image href="assets/c/k14.webp" x="48" y="176" width="170" height="180" preserveAspectRatio="xMidYMax meet"/>
+<g class="fly"><image href="assets/c/zumi.webp" x="210" y="170" width="88" height="77" preserveAspectRatio="xMidYMax meet"/></g>
 <ellipse cx="200" cy="378" rx="50" ry="8" fill="#9FD8DC" opacity=".5"/>''',
 
 'stars': f'''<rect width="320" height="400" fill="#15122F"/>{stars(STAR_PTS)}{stars([(60,70,2,.4),(250,90,2,1),(180,160,1.6,1.7),(90,180,1.8,.2)])}
 <polygon points="130,340 190,340 300,40 20,40" fill="#FFF3C4" opacity=".07"/>
 <g class="fly"><g fill="#fff"><ellipse cx="160" cy="292" rx="90" ry="26"/><ellipse cx="110" cy="276" rx="40" ry="24"/><ellipse cx="200" cy="270" rx="46" ry="28"/><ellipse cx="156" cy="262" rx="36" ry="24"/></g>
-<use href="#bz-karou" transform="translate(130 282) scale(.58)"/><use href="#bz-zumi" transform="translate(212 236) scale(.46)"/></g>
+<image href="assets/c/k-side.webp" x="100" y="186" width="52" height="104" preserveAspectRatio="xMidYMax meet"/><image href="assets/c/zumi.webp" x="178" y="206" width="74" height="64" preserveAspectRatio="xMidYMax meet"/></g>
 <ellipse cx="160" cy="362" rx="56" ry="12" fill="#E9D3B8"/><path d="M112 362q0-30 48-32q48 2 48 32Z" fill="#F4E6D4"/><circle cx="160" cy="350" r="5" fill="#9FD8DC" class="glow"/>
 <use href="#bz-spark" fill="#FFC94D" transform="translate(60 120) scale(.9)" class="tw"/><use href="#bz-spark" fill="#B9A3E3" transform="translate(270 180) scale(.7)" class="tw"/>''',
 
@@ -85,8 +83,8 @@ SCENES = {
 <polygon points="40,150 160,62 280,150" fill="#9C84D8"/><rect x="52" y="148" width="216" height="224" rx="10" fill="#B9A3E3"/>
 <text x="160" y="128" text-anchor="middle" font-size="20" font-weight="800" fill="#FFC94D" font-family="Baloo 2, sans-serif">24</text>
 {''.join(f'<g><rect x="{66+(i%4)*48}" y="{162+(i//4)*34}" width="40" height="28" rx="5" fill="{"#fff" if i in (3,8,13,18) else "#CDBDF0"}"/><text x="{86+(i%4)*48}" y="{181+(i//4)*34}" text-anchor="middle" font-size="12" font-weight="700" fill="{"#F07A6A" if i in (3,8,13,18) else "#6A4BC4"}" font-family="Be Vietnam Pro, sans-serif">{i+1}</text></g>' for i in range(24))}
-<g class="fly"><use href="#bz-zumi" transform="translate(262 100) scale(.4)"/></g>
-<use href="#bz-karou" transform="translate(40 392) scale(.48)"/>
+<g class="fly"><image href="assets/c/zumi.webp" x="236" y="74" width="54" height="47" preserveAspectRatio="xMidYMax meet"/></g>
+<image href="assets/c/k01.webp" x="2" y="296" width="86" height="104" preserveAspectRatio="xMidYMax meet"/>
 <rect x="150" y="148" width="20" height="224" fill="#F07A6A" opacity=".85"/>
 <use href="#bz-spark" fill="#FFC94D" transform="translate(286 300) scale(.9)" class="tw"/>''',
 }
@@ -114,11 +112,11 @@ TALES = [
         'story':'Whenever Karou wonders about something, a tiny light leaves his hand and floats into the sky. Shake the globe and pastel glitter swirls around, like hundreds of questions on their way to Wonderlandia.',
         'spec':'About 10 cm across · pastel glitter · base printed with the tale’s title in gold'}},
  {'id':'rain','price':590000,'bg':'#3B3A6B',
-  'vi':{'name':'Lắng nghe cơn mưa','type':'Diorama giọt màu resin','line':'Karou cầm ô ngồi nghe mưa, ZUMI biến từng giọt thành màu.',
-        'story':'Trời mưa, Karou không chạy vào nhà mà ngồi lại trên bậc thềm. Cậu nhắm mắt lắng nghe: tí tách, lộp độp, rào rào. Bên cạnh, ZUMI biến mỗi tiếng mưa thành một giọt màu lơ lửng giữa không trung.',
+  'vi':{'name':'Lắng nghe cơn mưa','type':'Diorama giọt màu resin','line':'Karou cầm ô đứng nghe mưa, ZUMI biến từng giọt thành màu.',
+        'story':'Trời mưa, Karou không chạy vào nhà mà đứng lại trên bậc thềm. Cậu nhắm mắt lắng nghe: tí tách, lộp độp, rào rào. Bên cạnh, ZUMI biến mỗi tiếng mưa thành một giọt màu lơ lửng giữa không trung.',
         'spec':'Cao khoảng 15 cm · giọt mưa resin trong gắn dây mảnh · vũng nước phản chiếu màu trên đế'},
   'en':{'name':'Listening to the Rain','type':'Resin raindrop diorama','line':'Karou listens to the rain while ZUMI turns each drop into color.',
-        'story':'When it rains, Karou doesn’t run inside. He sits on the steps, eyes closed, listening: pitter, patter, whoosh. Beside him, ZUMI turns every sound of the rain into a drop of color floating in the air.',
+        'story':'When it rains, Karou doesn’t run inside. He stands on the steps, eyes closed, listening: pitter, patter, whoosh. Beside him, ZUMI turns every sound of the rain into a drop of color floating in the air.',
         'spec':'About 15 cm tall · clear resin raindrops on fine wires · a reflective puddle on the base'}},
  {'id':'stars','price':650000,'bg':'#15122F',
   'vi':{'name':'Đêm ngắm sao','type':'Đèn chiếu sao','line':'Karou và ZUMI trên đám mây, phần đế chiếu sao lên trần.',

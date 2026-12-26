@@ -42,8 +42,8 @@ bimora-website/
 
 ## Tính năng chính
 
-- Mục **Ngoại truyện Wonderlandia**: 6 sản phẩm sưu tầm sắp ra mắt, tranh SVG có chuyển động, truyện ngắn song ngữ, đăng ký nhận tin khi mở bán (Netlify Forms).
-- Trò chơi **Chạm để nghe màu**: sân khấu nhỏ với 8 màn diễn. ZUMI: chuông rơi xuống đung đưa và vòng quỹ đạo quay, gió thổi lá bay làm ZUMI nghiêng, mây đổ mưa màu rồi hiện cầu vồng, chim bay đến đậu và hót. Karou: bóng nảy rồi bị đá bay, ném máy bay giấy nhào lộn để lại vệt màu, đánh trống làm sân khấu rung và pháo giấy bung, ngủ gật theo tiếng đồng hồ rồi bật dậy khi chuông reng. Âm thanh tạo bằng Web Audio; có **Bản nhạc màu** ghi lại tối đa 12 lần chạm và phát lại cả màn biểu diễn.
+- Mục **Ngoại truyện Wonderlandia**: 6 sản phẩm sưu tầm sắp ra mắt, cảnh minh hoạ có chuyển động dùng hình 3D của Karou và ZUMI, truyện ngắn song ngữ, đăng ký nhận tin khi mở bán (Netlify Forms).
+- Trò chơi **Chạm để nghe màu**: sân khấu dùng hình 3D thật của ZUMI và Karou (đã tách nền), 8 màn diễn. ZUMI: chuông rơi đung đưa, gió thổi lá bay làm ZUMI nghiêng, mưa màu thấm vào ZUMI rồi hiện cầu vồng, chim bay đến đậu và hót; quầng sáng quanh ZUMI đổi màu theo âm thanh. Karou đổi đúng tư thế blind box: đá bóng, phóng máy bay giấy nhào lộn, tưới cây cho hoa nở, ngủ gật theo tiếng đồng hồ rồi bật dậy khi chuông reng. Âm thanh tạo bằng Web Audio; có **Bản nhạc màu** ghi lại tối đa 12 lần chạm và phát lại.
 - Hộp chat **Hỏi ZUMI**: dùng Claude qua Netlify Function và AI Gateway khi web được deploy từ GitHub; nếu chưa có AI thì tự trả lời theo dữ liệu shop (gợi ý quà theo tuổi, giá, giao hàng, đổi trả, blind box, nhân vật).
 - Đầu trang có hạt sáng bay, câu hỏi “What if…?” đổi liên tục, dải chữ chạy.
 
