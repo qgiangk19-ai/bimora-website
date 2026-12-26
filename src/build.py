@@ -1,4 +1,6 @@
-import re, json, os, shutil
+import re, json, os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tales import TALES, SCENES, KAROU_SYMBOL
 
 import pathlib
 HERE = pathlib.Path(__file__).resolve().parent
@@ -127,12 +129,12 @@ EN = {
  'qL1':'Your child’s question','qP1':'What if clouds could sing?','qL2':'Child’s name and age (optional)','qP2':'Na, 5 years old','qBtn':'Send to Wonderlandia',
  'ftAbout':'Home of the WONDERBITS animated series and the friends of Wonderlandia.','ftShop':'Shop','ftGift':'Gift box','ftShip':'Delivery and returns','ftContact':'Contact',
  'whoAll':'All','whoL':'Character','giftView':'View the gift box','toTop':'Back to top','kEb':'Meet the character','kLead':'A boy with orange hair and a little sprout on top, a mustard coat and white sneakers. Karou’s story will be told in the WONDERBITS series.','kSoonT':'Blind Box Series 1 is here','kSoon':'16 everyday moments of Karou, plus a secret figure. More Karou items are on the way.','kBtn':'See the blind box','figT':'Karou Series 1 collection','figL':'Tap the figures your child already has. The secret stays hidden until you find it!','kBtn2':'Karou products',
- 'ftCopy':'© 2026 BIMORA Little Cosmos · WONDERBITS, Wonderlandia and ZUMI are intellectual property of BIMORA.','cartH':'Your cart',
+ 'ftCopy':'© 2026 BIMORA Little Cosmos · WONDERBITS, Wonderlandia and ZUMI are intellectual property of BIMORA.','cartH':'Your cart','nTales':'Tales','sEb':'Play with ZUMI','sTitle':'Tap to hear colors','sLead':'ZUMI turns sounds into colors. Tap each pad to hear a bell, the wind, the rain and a bird, and see which color each one becomes!','sHint':'Turn your sound on.','tEb':'Collector line · Wonderlandia Tales','tTitle':'Wonderlandia Tales','tLead':'Each piece captures a moment from Karou and ZUMI’s adventures, with light or motion and a short bilingual story.','prev':'Previous','next':'Next','chatOpen':'Ask ZUMI','chatBtn':'Ask ZUMI','chatTitle':'Ask ZUMI','chatSub':'BIMORA’s helper','chatL':'Your question','chatP':'Ask ZUMI about gifts, prices, delivery…','send':'Send',
 }
 
 
 FIGS = [['Chào buổi sáng','Good morning'],['Giờ học bài','Study time'],['Đọc sách','Reading'],['Bữa sáng','Breakfast'],['Uống sữa','Milk time'],['Đá bóng','Playing ball'],['Ăn vặt','Snack time'],['Đến trường','Off to school'],['Tô màu','Coloring'],['Khóc nhè','Teary moment'],['Ngủ gật','Sleepy head'],['Máy bay giấy','Paper airplane'],['Tưới cây','Watering'],['Ngày mưa','Rainy day'],['Bánh ngọt','Treat time'],['Bí mật: Gặp ZUMI','Secret: Meeting ZUMI']]
-DATA = {'FIGS':FIGS,'SHOP':SHOP,'P':P,'EN':EN,'AGES':AGES,'TIPS':TIPS,'FAQ':FAQ,'BORN':BORN}
+DATA = {'TALES':[dict(t, svg=SCENES[t['id']]) for t in TALES],'FIGS':FIGS,'SHOP':SHOP,'P':P,'EN':EN,'AGES':AGES,'TIPS':TIPS,'FAQ':FAQ,'BORN':BORN}
 
 LD = {'@context':'https://schema.org','@graph':[
   {'@type':'Organization','name':'BIMORA Little Cosmos','url':SITE+'/','logo':SITE+'/favicon.svg'},
@@ -145,10 +147,19 @@ if __name__ == '__main__':
     shutil.copytree(HERE / 'static', OUT)
     js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
     h = (HERE / 'template.html').read_text(encoding='utf-8')
-    defs = (HERE / 'zumi-defs.svg').read_text(encoding='utf-8')
+    defs = (HERE / 'zumi-defs.svg').read_text(encoding='utf-8') + KAROU_SYMBOL
     h = h.replace('{{DEFS}}', defs).replace('{{DATA}}', js(DATA)).replace('{{LD}}', js(LD)).replace('{{SITE}}', SITE)
     assert not re.search(r'\{\{[A-Z]+\}\}', h)
     (pathlib.Path(OUT) / 'index.html').write_text(h, encoding='utf-8')
     open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n')
     open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + SITE + '/</loc></url></urlset>\n')
+    chat = {'shop': {k: SHOP[k] for k in ('freeShip','shipFee','shipDays','returnDays','samplePrices','coupons','zalo','phone','email','facebook','youtube','shopee')},
+            'products': [{'id': p['id'], 'character': p['char'], 'price_vnd': p['price'], 'was_vnd': p.get('was'), 'vi': p['vi'], 'en': p['en']} for p in P],
+            'tales_coming_soon': [{'price_estimate_vnd': t['price'], 'vi': t['vi'], 'en': t['en']} for t in TALES],
+            'faq': FAQ, 'karou_blind_box_figures': FIGS,
+            'zumi': 'Wonderbit #001, sinh ra từ câu hỏi “What if sounds had colors?”; năng lực: biến âm thanh thành màu sắc; bài học: lắng nghe từng âm thanh một để tạo nên sự hài hoà.',
+            'karou': 'Cậu bé tóc cam có túm tóc mầm, áo khoác vàng mù tạt, quần xanh, giày trắng; nhân vật của series WONDERBITS.'}
+    fn = HERE.parent / 'netlify' / 'functions'
+    fn.mkdir(parents=True, exist_ok=True)
+    (fn / 'chat-data.json').write_text(json.dumps(chat, ensure_ascii=False), encoding='utf-8')
     print('Đã build xong:', OUT)

@@ -15,9 +15,12 @@ bimora-website/
 │   ├── favicon.svg        Biểu tượng tab
 │   ├── og-image.jpg       Ảnh xem trước khi chia sẻ link
 │   ├── robots.txt, sitemap.xml
+├── netlify/functions/     Hàm chat.mjs (/api/chat) gọi Claude qua Netlify AI Gateway + chat-data.json
+├── netlify.toml           Cấu hình Netlify: publish dist/, thư mục functions
 └── src/                   Mã nguồn để sửa và build lại
     ├── template.html      Khung giao diện (HTML + CSS + JS), có các chỗ {{DATA}}, {{LD}}, {{DEFS}}, {{SITE}}
     ├── build.py           Dữ liệu sản phẩm, bản dịch, câu hỏi thường gặp + script ghép ra dist/
+    ├── tales.py           Dữ liệu và tranh SVG của dòng Ngoại truyện Wonderlandia
     ├── zumi-defs.svg      Hình vẽ SVG của ZUMI dùng cho logo và biểu tượng
     └── static/            File tĩnh được chép nguyên vào dist/
 ```
@@ -35,9 +38,14 @@ bimora-website/
 2. Sửa giá, thêm sản phẩm, đổi thông tin liên hệ: sửa `SHOP` và danh sách `P` trong `src/build.py`.
 3. Sửa giao diện: sửa `src/template.html`.
 4. Build lại: `python src/build.py` → thư mục `dist/` được tạo mới.
-5. Đưa lên Netlify: kéo thư mục `dist` (hoặc file zip của nó) vào ô "Drag and drop" của project **bimora**.
+5. Đưa lên Netlify: nên liên kết project **bimora** với kho GitHub này (Project configuration → Build & deploy → Link repository) để mỗi lần push là tự deploy và hàm chat AI chạy được. Cách kéo thả thư mục `dist` vẫn dùng được nhưng không có hàm chat AI.
 
 ## Tính năng chính
+
+- Mục **Ngoại truyện Wonderlandia**: 6 sản phẩm sưu tầm sắp ra mắt, tranh SVG có chuyển động, truyện ngắn song ngữ, đăng ký nhận tin khi mở bán (Netlify Forms).
+- Trò chơi **Chạm để nghe màu**: 4 ô âm thanh (chuông, gió, mưa, chim) tạo bằng Web Audio, mỗi âm thanh hoá thành một màu.
+- Hộp chat **Hỏi ZUMI**: dùng Claude qua Netlify Function và AI Gateway khi web được deploy từ GitHub; nếu chưa có AI thì tự trả lời theo dữ liệu shop (gợi ý quà theo tuổi, giá, giao hàng, đổi trả, blind box, nhân vật).
+- Đầu trang có hạt sáng bay, câu hỏi “What if…?” đổi liên tục, dải chữ chạy.
 
 - Song ngữ Việt / English, nhớ ngôn ngữ đã chọn.
 - 12 sản phẩm, lọc theo độ tuổi và nhân vật (ZUMI / Karou), tìm kiếm có dấu hoặc không dấu, sắp xếp theo giá.
@@ -58,10 +66,12 @@ bimora-website/
 4. **Dữ liệu mẫu:** giá, phí giao hàng, mã giảm giá ZUMI10, thời gian giao và chính sách đổi trả là số liệu mẫu; thông tin liên hệ (Zalo, email, fanpage) còn trống.
 5. **Lưu trữ cục bộ:** giỏ hàng, yêu thích và bảng sưu tầm lưu trong trình duyệt (localStorage), đổi máy hoặc xoá dữ liệu trình duyệt là mất.
 6. **Ảnh minh hoạ:** ảnh sản phẩm là ảnh dựng bằng AI, chưa phải ảnh chụp sản phẩm thật.
-7. **Video chưa có:** nút xem tập 1 chỉ hiện thông báo “sắp ra mắt”.
-8. **SEO hạn chế:** trang đơn (single-page), từng sản phẩm mở bằng `#sp-…` nên Google khó lập chỉ mục riêng từng sản phẩm; sitemap chỉ có một địa chỉ.
-9. **Phụ thuộc bên ngoài:** font tải từ Google Fonts; mạng chậm thì chữ hiện font thay thế trong chốc lát.
-10. **Kiểm thử:** mới kiểm thử thủ công trên Chrome/Chromium (máy tính và kích thước điện thoại); chưa kiểm thử tự động, chưa thử trên Safari/iPhone thật và chưa đo Lighthouse chính thức.
+7. **Chat AI phụ thuộc Netlify:** chỉ chạy khi deploy từ GitHub và tài khoản có AI Gateway; chưa giới hạn số lượt hỏi nên có thể tốn credit nếu bị gọi nhiều.
+8. **Ngoại truyện là bản thiết kế:** tranh minh hoạ SVG, giá dự kiến, chưa có ảnh sản phẩm thật.
+9. **Video chưa có:** nút xem tập 1 chỉ hiện thông báo “sắp ra mắt”.
+10. **SEO hạn chế:** trang đơn (single-page), từng sản phẩm mở bằng `#sp-…` nên Google khó lập chỉ mục riêng từng sản phẩm; sitemap chỉ có một địa chỉ.
+11. **Phụ thuộc bên ngoài:** font tải từ Google Fonts; mạng chậm thì chữ hiện font thay thế trong chốc lát.
+12. **Kiểm thử:** mới kiểm thử thủ công trên Chrome/Chromium (máy tính và kích thước điện thoại); chưa kiểm thử tự động, chưa thử trên Safari/iPhone thật và chưa đo Lighthouse chính thức.
 
 ## Hướng phát triển
 

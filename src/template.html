@@ -42,6 +42,7 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}
 </head>
 <body>
 <form name="order" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="code"><input name="name"><input name="phone"><input name="address"><input name="payment"><input name="total"><input name="lang"><textarea name="items"></textarea><textarea name="note"></textarea></form>
+<form name="notify" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="tale"><input name="contact"><input name="lang"></form>
 <form name="question" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="question"><input name="kid"><input name="lang"></form>
 <a class="sr" href="#cua-hang" style="z-index:99" data-t="skip">Đi tới cửa hàng</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{{DEFS}}</defs></svg>
@@ -65,7 +66,7 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
 .cartbtn{background:var(--ink);color:var(--bg);padding:0 18px}
 .cartbtn span{background:var(--sun);color:#2B2340;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;padding:0 6px}
 .bump{animation:bump .45s}@keyframes bump{40%{transform:scale(1.18)}}
-@media(max-width:980px){nav{order:3;width:100%;overflow-x:auto;gap:18px;scrollbar-width:none}nav a{flex:none}}
+@media(max-width:1180px){nav{order:3;width:100%;overflow-x:auto;gap:18px;scrollbar-width:none}nav a{flex:none}}
 @media(max-width:520px){.cartbtn .cl,.logo small{display:none}.cartbtn{padding:0 14px}.logo b{font-size:22px}.logo svg{width:38px;height:38px}header .wrap{padding-inline:14px}}@media(max-width:430px){#favBtn{display:none}.lang button{min-width:36px}}
 </style>
 <div id="prog" aria-hidden="true"></div><div class="top" id="topMsg"></div>
@@ -74,7 +75,7 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
     <svg width="44" height="44" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#bz-zumi"/></svg>
     <span><b>BIMORA</b><small>LITTLE COSMOS</small></span>
   </a>
-  <nav aria-label="Menu"><a href="#cua-hang" data-t="nShop">Cửa hàng</a><a href="#do-tuoi" data-t="nAge">Theo độ tuổi</a><a href="#zumi" data-t="nZumi">Gặp ZUMI</a><a href="#karou">Karou</a><a href="#xem-phim" data-t="nWatch">Xem phim</a><a href="#goc-cua-me" data-t="nMom">Góc của mẹ</a><a href="#hoi-dap" data-t="nFaq">Hỏi đáp</a></nav>
+  <nav aria-label="Menu"><a href="#cua-hang" data-t="nShop">Cửa hàng</a><a href="#zumi" data-t="nZumi">Gặp ZUMI</a><a href="#karou">Karou</a><a href="#ngoai-truyen" data-t="nTales">Ngoại truyện</a><a href="#xem-phim" data-t="nWatch">Xem phim</a><a href="#goc-cua-me" data-t="nMom">Góc của mẹ</a><a href="#hoi-dap" data-t="nFaq">Hỏi đáp</a></nav>
   <div class="acts">
     <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" aria-pressed="true">VI</button><button data-lang="en" aria-pressed="false">EN</button></div>
     <button class="ib" id="favBtn" data-ta="favs" aria-label="Sản phẩm yêu thích"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><i id="favCount"></i></button>
@@ -98,13 +99,18 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
 .orbit::after{content:'';position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--coral)}
 .kname{position:absolute;right:6%;bottom:-14px;background:#E0B04F;color:#2B2340;font:800 15px/1 'Baloo 2';padding:7px 14px;border-radius:999px;transform:rotate(5deg)}
 .hero{position:relative}.rip{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:4px solid;pointer-events:none;animation:rip 1s ease-out forwards;z-index:3}@keyframes rip{to{transform:scale(7);opacity:0}}
+.pts{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}.pts i{position:absolute;border-radius:50%;opacity:.55;animation:drift linear infinite}
+@keyframes drift{0%{transform:translateY(20px) scale(.6);opacity:0}15%{opacity:.6}100%{transform:translateY(-160px) scale(1.1);opacity:0}}
+.hero .txt,.hero .art{position:relative;z-index:1}
+.bubble b,.bubble small{transition:opacity .35s}.bubble.sw b,.bubble.sw small{opacity:0}
+.hero h1 em{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 55%,transparent) 62%);font-style:normal}
 .bubble{position:absolute;left:0;top:6%;background:var(--card);border-radius:22px 22px 22px 6px;padding:12px 16px;box-shadow:0 10px 30px rgb(43 35 64/.14);max-width:220px;animation:float 5s ease-in-out infinite .8s}
 .bubble b{display:block;font:700 17px/1.2 'Baloo 2'}.bubble small{color:var(--soft);font-size:13px}
 .spark{position:absolute;animation:tw 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}@keyframes tw{50%{transform:scale(.6) rotate(45deg);opacity:.6}}@keyframes sway{50%{transform:rotate(1deg) translateY(-6px)}}
 </style>
 <main id="top">
-<section class="wrap hero">
+<section class="wrap hero"><div class="pts" aria-hidden="true" id="pts"></div>
   <div class="txt">
     <span class="pill" data-t="hPill">Đồ chơi và quà tặng từ series WONDERBITS</span>
     <h1 data-th="hTitle">Nuôi lớn trí tò mò của con từ <em>một câu hỏi nhỏ</em></h1>
@@ -122,12 +128,19 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
     <img class="z" src="assets/zumi.webp" width="640" height="640" alt="" fetchpriority="high">
     <img class="k" src="assets/kid.webp" width="300" height="400" alt="">
     <span class="kname">Karou</span>
-    <div class="bubble"><b>What if sounds had colors?</b><small>Nếu âm thanh có màu sắc thì sao?</small></div>
+    <div class="bubble" id="bubble"><b id="bqEn">What if sounds had colors?</b><small id="bqVi">Nếu âm thanh có màu sắc thì sao?</small></div>
     <svg class="spark" width="34" height="34" viewBox="-12 -12 24 24" style="right:30%;top:3%"><use href="#bz-spark" fill="#FFC94D"/></svg>
     <svg class="spark" width="24" height="24" viewBox="-12 -12 24 24" style="left:12%;bottom:26%;animation-delay:1.2s"><use href="#bz-spark" fill="#F07A6A"/></svg>
   </div>
 </section>
 
+<style>
+.mq{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-1.2deg);margin:0 -10px}
+.mq div{display:inline-flex;gap:36px;padding-right:36px;animation:mq 30s linear infinite;font:700 18px/1 'Baloo 2'}
+.mq span{display:inline-flex;align-items:center;gap:36px}.mq span::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--sun)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div style="overflow:hidden;padding:10px 0"><div class="mq" aria-hidden="true"><div id="mqT"></div></div></div>
 <style>
 .sec{padding-block:64px}.c{text-align:center}
 .sec h2{font-size:clamp(32px,4vw,44px);letter-spacing:-1px}
@@ -188,6 +201,34 @@ img.fi{opacity:0;transition:opacity .5s}img.fi.ok{opacity:1}.pic .b.fi.ok{opacit
     <button class="chip clr" id="clearF" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-t="clearF">Xoá bộ lọc</span></button>
   </div>
   <div class="grid" id="grid" aria-live="polite"></div>
+</section>
+
+<style>
+.snd{background:var(--card);border-radius:40px;padding:clamp(24px,4vw,48px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;box-shadow:0 2px 0 var(--line)}
+.snd .t{flex:1 1 360px}.snd h2{margin:0 0 10px}.snd p{color:var(--soft);margin:0 0 22px}
+.pads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pad{min-height:84px;border:0;border-radius:24px;display:flex;align-items:center;gap:12px;padding:14px 18px;font-weight:700;font-size:16px;color:#2B2340;transition:transform .15s;text-align:left}
+.pad:active,.pad.hit{transform:scale(.95)}
+.pad i{width:46px;height:46px;border-radius:50%;background:rgb(255 255 255/.6);display:grid;place-items:center;flex:none;font-style:normal}
+.pad small{display:block;font-weight:500;font-size:12px;opacity:.75}
+.stage{flex:1 1 360px;position:relative;aspect-ratio:1;max-width:420px;margin:auto;border-radius:50%;background:var(--lilac);overflow:hidden;display:grid;place-items:center}
+.stage svg{width:62%;position:relative;z-index:2;transition:transform .3s}.stage.beat svg{transform:scale(1.08)}
+.blob{position:absolute;border-radius:50%;pointer-events:none;animation:blob 1.6s ease-out forwards;mix-blend-mode:multiply}
+@keyframes blob{from{transform:scale(.1);opacity:.95}to{transform:scale(2.6);opacity:0}}
+#iris{transition:fill .3s}
+.shint{font-size:13px;color:var(--soft);margin-top:12px}
+</style>
+<section class="wrap sec rv" id="am-thanh" style="padding-top:0">
+  <div class="snd">
+    <div class="t">
+      <div class="eb" data-t="sEb">Chơi cùng ZUMI · Play with ZUMI</div>
+      <h2 data-t="sTitle">Chạm để nghe màu</h2>
+      <p data-t="sLead">ZUMI biến âm thanh thành màu sắc. Bé chạm vào từng ô để nghe tiếng chuông, tiếng gió, tiếng mưa, tiếng chim và xem chúng hoá thành màu gì nhé!</p>
+      <div class="pads" id="pads"></div>
+      <div class="shint" data-t="sHint">Nhớ bật loa của máy nhé.</div>
+    </div>
+    <div class="stage" id="stage"><svg viewBox="-60 -60 120 120" aria-hidden="true"><ellipse rx="52" ry="20" fill="none" stroke="#9FD8DC" stroke-width="7" transform="rotate(-28)"/><ellipse rx="50" ry="19" fill="none" stroke="#F07A6A" stroke-width="7" transform="rotate(22)"/><circle r="33" fill="#FBF5EF" stroke="#E8DCCF" stroke-width="1.5"/><circle cx="-14" cy="14" r="9" fill="#F4A08F" opacity=".45"/><circle r="16" fill="#CFC6E2" id="iris"/><circle r="12" fill="#2B2340"/><circle cx="-4" cy="-5" r="4" fill="#fff"/><path d="M-52 0A52 20 0 0 0 52 0" fill="none" stroke="#9FD8DC" stroke-width="7" stroke-linecap="round" transform="rotate(-28)"/><path d="M-50 0A50 19 0 0 0 50 0" fill="none" stroke="#F07A6A" stroke-width="7" stroke-linecap="round" transform="rotate(22)"/></svg></div>
+  </div>
 </section>
 
 <style>
@@ -269,6 +310,43 @@ img.fi{opacity:0;transition:opacity .5s}img.fi.ok{opacity:1}.pic .b.fi.ok{opacit
     <div class="fg" id="figGrid"></div>
   </div>
 </section>
+
+<style>
+.tales{background:#16122E;color:#F4EEFF;position:relative;overflow:hidden}
+.tales::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1px 1px at 120px 80px,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 200px 20px,#FFE9A8 50%,transparent 51%);background-size:240px 120px;opacity:.5;animation:twk 6s ease-in-out infinite}
+@keyframes twk{50%{opacity:.2}}
+.tales .wrap{position:relative}
+.tl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px}
+.tl-head .eb{color:#FFC94D}.tl-head h2{font-size:clamp(36px,5vw,58px);color:#FFE9A8}.tl-head p{color:#CFC6E2;max-width:560px;margin:10px 0 0}
+.tl-nav{display:flex;gap:8px}.tl-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid #4A4272;background:#241E47;color:#fff;display:grid;place-items:center}
+.tl-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;scrollbar-width:none}.tl-track::-webkit-scrollbar{display:none}
+.tl-card{flex:0 0 min(300px,82%);min-width:0;scroll-snap-align:start;background:#241E47;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.tl-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgb(0 0 0/.35)}
+.tl-card .sc{position:relative;display:block;border:0;padding:0;background:none;width:100%}
+.tl-card .sc svg,.st-im svg{display:block;width:100%;height:auto}
+.tl-card .soon2{position:absolute;left:12px;top:12px;background:#FFC94D;color:#2B2340;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px}
+.tl-b{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tl-b small{color:#9FD8DC;font-weight:600;font-size:12px}.tl-b h3{font-size:22px;color:#fff}.tl-b p{margin:0;font-size:14px;color:#CFC6E2}
+.tl-b .row{margin-top:auto}.tl-b .price{color:#FFE9A8;font-size:15px}
+.tl-b .btn{min-height:42px;padding:0 16px;font-size:13px}
+.tw{animation:tw2 2.6s ease-in-out infinite}@keyframes tw2{50%{opacity:.25}}
+.glow{animation:gl 2.4s ease-in-out infinite}@keyframes gl{50%{opacity:.55}}
+.fly{animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px)}}
+.rise{animation:rs 3.2s ease-in infinite}@keyframes rs{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-90px);opacity:0}}
+.fall{animation:fa 2.6s linear infinite}@keyframes fa{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}100%{transform:translateY(120px);opacity:0}}
+.peek{animation:pk 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pk{50%{transform:translateY(-6px) scale(1.05)}}
+.dash{animation:ds 3s linear infinite}@keyframes ds{to{stroke-dashoffset:-44}}
+.st{display:flex;flex-wrap:wrap}.st-im{flex:1 1 300px}.st-in{flex:1 1 340px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.st-in small{color:var(--pri);font-weight:700}.st-in h3{font-size:32px}.st-in p{margin:0;color:var(--soft);line-height:1.7}
+.nf{display:flex;gap:8px;flex-wrap:wrap}.nf input{flex:1 1 200px;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+</style>
+<div class="tales" id="ngoai-truyen"><section class="wrap sec">
+  <div class="tl-head rv">
+    <div><div class="eb" data-t="tEb">Dòng sưu tầm · Wonderlandia Tales</div><h2 data-t="tTitle">Ngoại truyện Wonderlandia</h2><p data-t="tLead">Mỗi món là một khoảnh khắc trong chuyến phiêu lưu của Karou và ZUMI, có ánh sáng hoặc chuyển động, kèm một đoạn truyện ngắn song ngữ.</p></div>
+    <div class="tl-nav"><button id="tlP" data-ta="prev" aria-label="Trước"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="tlN" data-ta="next" aria-label="Sau"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="tl-track" id="tlTrack" tabindex="0" aria-label="Ngoại truyện"></div>
+</section></div>
 
 <style>
 .band{background:var(--lilac)}
@@ -476,6 +554,35 @@ body:has(.mbar.on) #toTop{bottom:84px}
 </aside></div>
 <div class="ov" id="pdOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pdH" id="pd"></div></div>
 <div class="ov" id="coOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="coH" style="width:min(640px,calc(100% - 24px))" id="co"></div></div>
+<div class="ov" id="stOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="stH" id="st"></div></div>
+<style>
+#chatBtn{position:fixed;left:18px;bottom:18px;z-index:32;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 8px;border-radius:999px;border:0;background:var(--pri);color:var(--on-pri);font-weight:700;box-shadow:0 12px 30px rgb(106 75 196/.4);animation:bob 3s ease-in-out infinite}
+#chatBtn svg{background:#fff;border-radius:50%}
+@keyframes bob{50%{transform:translateY(-4px)}}
+body:has(.mbar.on) #chatBtn{bottom:84px}
+.chat{position:fixed;left:18px;bottom:86px;z-index:45;width:min(380px,calc(100% - 36px));height:min(560px,calc(100vh - 120px));background:var(--bg);border-radius:28px;box-shadow:0 24px 60px rgb(0 0 0/.25);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.chat.on{display:flex;animation:rise .25s}
+.ch-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--pri);color:var(--on-pri)}.ch-h b{display:block;font:800 18px/1.1 'Baloo 2'}.ch-h small{font-size:12px;opacity:.85}
+.ch-h .x{margin-left:auto;background:rgb(255 255 255/.2);color:inherit}
+.ch-l{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.5;white-space:pre-line}
+.msg.bot{background:var(--card);border-bottom-left-radius:6px;box-shadow:0 1px 0 var(--line)}.msg.me{align-self:flex-end;background:var(--pri);color:var(--on-pri);border-bottom-right-radius:6px}
+.msg .pc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.msg .pc button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ink)}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--soft);margin:0 2px;animation:tp 1s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-5px);opacity:.4}}
+.ch-s{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none}.ch-s button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--ink)}
+.ch-f{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}.ch-f input{flex:1;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.ch-f button{width:44px;height:44px;border-radius:50%;border:0;background:var(--pri);color:var(--on-pri);display:grid;place-items:center;flex:none}
+.ch-n{font-size:11px;color:var(--soft);text-align:center;padding:0 12px 8px}
+</style>
+<button id="chatBtn" data-ta="chatOpen" aria-label="Hỏi ZUMI"><svg width="40" height="40" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#bz-zumi"/></svg><span data-t="chatBtn">Hỏi ZUMI</span></button>
+<div class="chat" id="chat" role="dialog" aria-label="Hỏi ZUMI">
+  <div class="ch-h"><svg width="40" height="40" viewBox="-60 -60 120 120" aria-hidden="true" style="background:#fff;border-radius:50%"><use href="#bz-zumi"/></svg><div><b data-t="chatTitle">Hỏi ZUMI</b><small id="chMode" data-t="chatSub">Trợ lý của BIMORA</small></div><button class="x" id="chatX" data-ta="close" aria-label="Đóng"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ch-l" id="chL" aria-live="polite"></div>
+  <div class="ch-s" id="chS"></div>
+  <form class="ch-f" id="chF"><label class="sr" for="chI" data-t="chatL">Câu hỏi của bạn</label><input id="chI" autocomplete="off" maxlength="400" data-tp="chatP" placeholder="Hỏi ZUMI về quà, giá, giao hàng…"><button data-ta="send" aria-label="Gửi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></form>
+  <div class="ch-n" id="chNote"></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -522,7 +629,7 @@ function applyLang() {
   if (SHOP.email) links.push('<li>' + esc(SHOP.email) + '</li>');
   [['facebook', 'Facebook'], ['youtube', 'YouTube'], ['shopee', 'Shopee']].forEach(([k, n]) => { if (/^https:\/\//.test(SHOP[k])) links.push('<li><a href="' + esc(SHOP[k]) + '">' + n + '</a></li>'); });
   $('#contact').innerHTML = links.length ? links.join('') : '<li>' + L('Thông tin liên hệ sẽ sớm được cập nhật', 'Contact details coming soon') + '</li>';
-  renderAges(); renderGrid(); renderCart(); renderFavCount(); renderFigs();
+  renderAges(); renderGrid(); renderCart(); renderFavCount(); renderFigs(); renderTales(); renderPads(); renderMarquee(); if ($('#chS').children.length) chatSuggest();
 }
 
 function renderAges() {
@@ -599,7 +706,7 @@ function fly(from) {
   an.onfinish = () => { d.remove(); to.classList.remove('bump'); void to.offsetWidth; to.classList.add('bump'); };
 }
 function addItem(id, n = 1, src) { cart[id] = Math.min(99, (cart[id] || 0) + n); save(); fly(src); renderCart(); renderGrid(); toast(L('Đã thêm “', 'Added “') + F(byId(id), 'name') + L('” vào giỏ', '” to your cart')); }
-function open(id) { if (!document.querySelector('.ov.on')) lastFocus = document.activeElement; ['#cartOv', '#pdOv', '#coOv'].forEach((s) => $(s).classList.toggle('on', s === id)); document.body.style.overflow = 'hidden'; const f = $(id).querySelector('h3[tabindex], .x, input, button'); if (f) f.focus(); }
+function open(id) { if (!document.querySelector('.ov.on')) lastFocus = document.activeElement; ['#cartOv', '#pdOv', '#coOv', '#stOv'].forEach((s) => $(s).classList.toggle('on', s === id)); document.body.style.overflow = 'hidden'; const f = $(id).querySelector('h3[tabindex], .x, input, button'); if (f) f.focus(); }
 function closeAll() { document.querySelectorAll('.ov').forEach((o) => o.classList.remove('on')); document.body.style.overflow = ''; if (location.hash.startsWith('#sp-')) history.replaceState(null, '', location.pathname + location.search); if (lastFocus && lastFocus.focus) lastFocus.focus(); lastFocus = null; }
 function showProduct(id) {
   const p = byId(id); if (!p) return;
@@ -678,6 +785,11 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('button, a'); if (!t) return;
   const ds = t.dataset;
   if (ds.lang) { lang = ds.lang; store.set('bimora-lang', lang); applyLang(); return; }
+  if (ds.tale) { showTale(ds.tale); return; }
+  if (ds.pad) { hitPad(t); return; }
+  if (ds.ask) { chatSend(ds.ask); return; }
+  if (t.id === 'chatBtn') { const c = $('#chat'); if (c.classList.contains('on')) c.classList.remove('on'); else openChat(); return; }
+  if (t.id === 'chatX') { $('#chat').classList.remove('on'); $('#chatBtn').focus(); return; }
   if (ds.fig) { const n = +ds.fig, i = owned.indexOf(n); if (i < 0) owned.push(n); else owned.splice(i, 1); store.set('bimora-figs', owned); renderFigs(); if (i < 0) toast(n === 16 ? L('Wow! Con đã tìm thấy mẫu bí mật!', 'Wow! You found the secret figure!') : owned.length === 16 ? L('Hoàn thành bộ sưu tập!', 'Collection complete!') : L('Đã thêm vào bộ sưu tập', 'Added to your collection')); if (i < 0 && (n === 16 || owned.length === 16)) confetti(); return; }
   if (ds.clear || t.id === 'clearF') { clearFilters(); return; }
   if (ds.who) { who = ds.who; favOnly = false; renderGrid(); if (!t.closest('.seg')) $('#cua-hang').scrollIntoView({ block: 'start' }); return; }
@@ -728,6 +840,99 @@ if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es)
     grid.addEventListener('pointerout', (e) => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
   }
 }
+
+const QS = [['What if sounds had colors?', 'Nếu âm thanh có màu sắc thì sao?'], ['What if clouds could sing?', 'Nếu mây biết hát thì sao?'], ['What if rain tasted like candy?', 'Nếu mưa có vị kẹo thì sao?'], ['What if stars could talk?', 'Nếu ngôi sao biết nói thì sao?']];
+let qi = 0;
+if (!RM) setInterval(() => { const b = $('#bubble'); b.classList.add('sw'); setTimeout(() => { qi = (qi + 1) % QS.length; $('#bqEn').textContent = QS[qi][0]; $('#bqVi').textContent = QS[qi][1]; b.classList.remove('sw'); }, 380); }, 3800);
+if (!RM) { const cols = ['#F07A6A', '#9FD8DC', '#B9A3E3', '#FFC94D']; $('#pts').innerHTML = Array.from({ length: 22 }, (_, i) => '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (40 + Math.random() * 60).toFixed(1) + '%;width:' + (4 + Math.random() * 8).toFixed(0) + 'px;height:' + (4 + Math.random() * 8).toFixed(0) + 'px;background:' + cols[i % 4] + ';animation-duration:' + (6 + Math.random() * 8).toFixed(1) + 's;animation-delay:-' + (Math.random() * 8).toFixed(1) + 's"></i>').join(''); }
+function renderMarquee() {
+  const items = L(['Song ngữ Việt – Anh', 'Blind Box Karou 16 mẫu', 'Hộp quà sẵn sàng', 'Ngoại truyện Wonderlandia', 'Chạm để nghe màu', 'Hỏi ZUMI bất cứ lúc nào'], ['Vietnamese – English', 'Karou blind box: 16 figures', 'Ready-to-give gift boxes', 'Wonderlandia Tales', 'Tap to hear colors', 'Ask ZUMI anytime']);
+  const one = items.map((t) => '<span>' + esc(t) + '</span>').join('');
+  $('#mqT').innerHTML = one + one;
+}
+/* ---------- tales */
+function renderTales() {
+  $('#tlTrack').innerHTML = D.TALES.map((t) => { const x = t[lang]; return '<article class="tl-card"><button class="sc" data-tale="' + t.id + '" aria-label="' + esc(L('Đọc truyện ', 'Read the tale ') + x.name) + '">' + '<svg viewBox="0 0 320 400" aria-hidden="true">' + t.svg + '</svg><span class="soon2">' + L('Sắp ra mắt', 'Coming soon') + '</span></button><div class="tl-b"><small>' + esc(x.type) + '</small><h3>' + esc(x.name) + '</h3><p>' + esc(x.line) + '</p><div class="row"><span class="price">' + L('Dự kiến ', 'Est. ') + money(t.price) + '</span><button class="btn" data-tale="' + t.id + '">' + L('Đọc truyện', 'Read tale') + '</button></div></div></article>'; }).join('');
+}
+function showTale(id) {
+  const t = D.TALES.find((x) => x.id === id); if (!t) return; const x = t[lang];
+  $('#st').innerHTML = '<button class="x pdx" data-close aria-label="' + L('Đóng', 'Close') + '">' + X + '</button><div class="st"><div class="st-im" style="background:' + t.bg + '"><svg viewBox="0 0 320 400" aria-hidden="true">' + t.svg + '</svg></div><div class="st-in"><small>' + esc(x.type) + ' · ' + L('Ngoại truyện Wonderlandia', 'Wonderlandia Tales') + '</small><h3 id="stH" style="padding-right:44px">' + esc(x.name) + '</h3><p>' + esc(x.story) + '</p><div class="box" style="background:var(--lilac)">' + esc(x.spec) + '</div><div class="price" style="font-size:20px">' + L('Giá dự kiến ', 'Estimated price ') + money(t.price) + '</div><form class="nf" id="nfF"><label class="sr" for="nfI">' + L('Số điện thoại hoặc email', 'Phone or email') + '</label><input id="nfI" required maxlength="80" placeholder="' + L('Số điện thoại hoặc email của mẹ', 'Your phone or email') + '"><button class="btn">' + L('Báo tôi khi mở bán', 'Notify me') + '</button></form><div class="err" id="nfE" role="status"></div></div></div>';
+  $('#nfF').onsubmit = async (e) => {
+    e.preventDefault(); const v = $('#nfI').value.trim(); if (v.length < 6) { $('#nfE').textContent = L('Mẹ nhập số điện thoại hoặc email giúp BIMORA nhé.', 'Please enter a phone number or email.'); return; }
+    const b = $('#nfF .btn'); b.disabled = true;
+    const ok = await sendForm('notify', { tale: t.vi.name, contact: v, lang });
+    if (ok) { $('#nfF').remove(); $('#nfE').style.color = 'var(--teal)'; $('#nfE').textContent = L('Đã ghi nhận! BIMORA sẽ báo mẹ khi “', 'Got it! We will let you know when “') + x.name + L('” mở bán.', '” launches.'); confetti(); }
+    else { b.disabled = false; $('#nfE').textContent = L('Chưa gửi được tự động. Mẹ nhắn BIMORA qua Zalo hoặc fanpage để được báo khi mở bán nhé.', 'This could not be sent. Please message BIMORA on Zalo or our page to be notified.'); }
+  };
+  open('#stOv'); $('#st').scrollTop = 0;
+}
+{ const tr = $('#tlTrack'); const step = () => (tr.querySelector('.tl-card')?.offsetWidth || 300) + 20; $('#tlP').onclick = () => tr.scrollBy({ left: -step(), behavior: RM ? 'auto' : 'smooth' }); $('#tlN').onclick = () => tr.scrollBy({ left: step(), behavior: RM ? 'auto' : 'smooth' }); tr.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); $('#tlN').click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); $('#tlP').click(); } }); }
+/* ---------- sound to color */
+const PADS = [{ id: 'bell', c: '#FFC94D', bg: '#FFF1DC', ic: '<path d="M6 16h12l-1.5-2V10a4.5 4.5 0 0 0-9 0v4z"/><path d="M10 19a2 2 0 0 0 4 0"/>', vi: ['Chuông', 'Leng keng'], en: ['Bell', 'Ding!'] }, { id: 'wind', c: '#9FD8DC', bg: '#E2F5F6', ic: '<path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/>', vi: ['Gió', 'Vù vù'], en: ['Wind', 'Whoosh'] }, { id: 'rain', c: '#B9A3E3', bg: '#EFE6FF', ic: '<path d="M7 15a4 4 0 0 1 .5-8A5 5 0 0 1 17 8a3.5 3.5 0 0 1 0 7z"/><path d="M9 18l-1 2M13 18l-1 2M17 18l-1 2"/>', vi: ['Mưa', 'Tí tách'], en: ['Rain', 'Pitter-patter'] }, { id: 'bird', c: '#F07A6A', bg: '#FFE6DD', ic: '<path d="M4 14c4 0 6-3 8-6 1 3 3 4 6 4-1 4-5 6-9 6-2 0-4-1-5-4z"/><circle cx="15" cy="10" r=".8"/>', vi: ['Chim', 'Líu lo'], en: ['Bird', 'Tweet'] }];
+function renderPads() { $('#pads').innerHTML = PADS.map((p) => '<button class="pad" data-pad="' + p.id + '" style="background:' + p.bg + '"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p.ic + '</svg></i><span>' + esc(L(p.vi[0], p.en[0])) + '<small>' + esc(L(p.vi[1], p.en[1])) + '</small></span></button>').join(''); }
+let AC = null;
+function ac() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); } if (AC.state === 'suspended') AC.resume(); return AC; }
+function noiseBuf(a, sec) { const b = a.createBuffer(1, a.sampleRate * sec, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
+function playSound(id) {
+  const a = ac(); if (!a) return; const t = a.currentTime, out = a.createGain(); out.gain.value = .5; out.connect(a.destination);
+  if (id === 'bell') { [880, 1320, 1760, 2640].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.4 / (i + 1), t); g.gain.exponentialRampToValueAtTime(.001, t + 1.6); o.connect(g).connect(out); o.start(t); o.stop(t + 1.7); }); }
+  if (id === 'wind') { const s = a.createBufferSource(); s.buffer = noiseBuf(a, 2); const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 2; f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(1200, t + 1); f.frequency.linearRampToValueAtTime(400, t + 2); const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .6); g.gain.linearRampToValueAtTime(0, t + 2); s.connect(f).connect(g).connect(out); s.start(t); }
+  if (id === 'rain') { for (let i = 0; i < 26; i++) { const s = a.createBufferSource(); s.buffer = noiseBuf(a, .05); const f = a.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2000 + Math.random() * 3000; const g = a.createGain(), st = t + Math.random() * 1.4; g.gain.setValueAtTime(.5, st); g.gain.exponentialRampToValueAtTime(.001, st + .05); s.connect(f).connect(g).connect(out); s.start(st); } }
+  if (id === 'bird') { [0, .22, .5].forEach((d) => { const o = a.createOscillator(), g = a.createGain(), st = t + d; o.type = 'sine'; o.frequency.setValueAtTime(2200, st); o.frequency.exponentialRampToValueAtTime(4200, st + .08); o.frequency.exponentialRampToValueAtTime(2600, st + .16); g.gain.setValueAtTime(0, st); g.gain.linearRampToValueAtTime(.35, st + .02); g.gain.exponentialRampToValueAtTime(.001, st + .18); o.connect(g).connect(out); o.start(st); o.stop(st + .2); }); }
+}
+function hitPad(btn) {
+  const p = PADS.find((x) => x.id === btn.dataset.pad); playSound(p.id);
+  const st = $('#stage'); $('#iris').setAttribute('fill', p.c);
+  btn.classList.remove('hit'); void btn.offsetWidth; btn.classList.add('hit'); setTimeout(() => btn.classList.remove('hit'), 160);
+  if (RM) return;
+  st.classList.remove('beat'); void st.offsetWidth; st.classList.add('beat'); setTimeout(() => st.classList.remove('beat'), 300);
+  for (let i = 0; i < 4; i++) { const b = document.createElement('span'), sz = 60 + Math.random() * 90; b.className = 'blob'; b.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + (15 + Math.random() * 60) + '%;top:' + (15 + Math.random() * 60) + '%;background:' + p.c + ';animation-delay:' + i * .12 + 's'; st.appendChild(b); setTimeout(() => b.remove(), 2000); }
+}
+/* ---------- chat */
+const chatLog = [];
+let chatAI = null;
+function botSay(text, cards) { const m = document.createElement('div'); m.className = 'msg bot'; m.textContent = text; if (cards && cards.length) { const c = document.createElement('div'); c.className = 'pc'; c.innerHTML = cards.map((id) => { const p = byId(id); return p ? '<button data-open="' + id + '">' + esc(F(p, 'name')) + ' · ' + money(p.price) + '</button>' : ''; }).join(''); m.appendChild(c); } $('#chL').appendChild(m); $('#chL').scrollTop = 1e6; chatLog.push({ role: 'assistant', content: text }); }
+function meSay(text) { const m = document.createElement('div'); m.className = 'msg me'; m.textContent = text; $('#chL').appendChild(m); $('#chL').scrollTop = 1e6; chatLog.push({ role: 'user', content: text }); }
+function chatSuggest() { const s = L(['Quà cho bé 2 tuổi?', 'Phí giao hàng?', 'Blind box có mấy mẫu?', 'Đổi trả thế nào?', 'ZUMI là ai?', 'Có mã giảm giá không?'], ['Gift for a 2-year-old?', 'Delivery fee?', 'How many blind box figures?', 'Returns?', 'Who is ZUMI?', 'Any discount code?']); $('#chS').innerHTML = s.map((x) => '<button data-ask="' + esc(x) + '">' + esc(x) + '</button>').join(''); }
+function chatNote() { $('#chNote').textContent = chatAI ? L('ZUMI dùng AI để trả lời, có thể chưa chính xác. Giá và chính sách theo thông tin trên trang.', 'ZUMI answers with AI and may make mistakes. Prices and policies follow this page.') : L('ZUMI trả lời theo thông tin của shop trên trang này.', 'ZUMI answers from the shop information on this page.'); }
+function localAnswer(text) {
+  const n = norm(text), has = (re) => re.test(n);
+  const list = (ids) => ids.filter((id) => byId(id));
+  const m = n.match(/(\d+)\s*(thang|tuoi|month|months|year|years|yo|t\b)/);
+  if (m) { const v = +m[1], mo = /thang|month/.test(m[2]) ? v : v * 12; const tag = mo < 36 ? '0-2' : mo < 72 ? '3-5' : '6+'; let ids = P.filter((p) => p.tags.includes(tag)).map((p) => p.id); if (mo < 12) ids = ids.filter((id) => id !== 'stacker'); ids = ids.slice(0, 5); return [L('Với bé ', 'For a ') + m[1] + ' ' + (/thang|month/.test(m[2]) ? L('tháng', 'month-old') : L('tuổi', 'year-old')) + L(', ZUMI gợi ý mấy món này. Bấm vào tên để xem chi tiết nhé:', ', ZUMI suggests these. Tap a name to see details:'), ids]; }
+  if (has(/xin chao|^chao|hello|\bhi\b|hey/)) return [L('Chào mẹ! Mình là ZUMI. Mẹ cần tìm quà cho bé mấy tuổi, hay muốn hỏi về giao hàng, đổi trả?', 'Hi! I am ZUMI. How old is your little one, or would you like to ask about delivery or returns?')];
+  let best = null, sc = 0;
+  for (const p of P) { const words = norm(p.vi.name + ' ' + p.en.name).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !['zumi', 'karou', 'the', 'and', 'with'].includes(w)); const s = words.filter((w) => n.includes(w)).length; const s2 = s + (s && n.includes(p.char) ? 0.5 : 0); if (s2 > sc) { sc = s2; best = p; } }
+  if (best && sc >= 1 && /(gia|bao nhieu|price|cost|tien|chat lieu|tuoi|age|la gi|nhu the nao|co gi)/.test(n) || best && sc >= 2) return [F(best, 'name') + ': ' + money(best.price) + ' · ' + F(best, 'age') + '. ' + F(best, 'idea'), [best.id]];
+  if (has(/giao|ship|van chuyen|deliver|bao lau/)) return [L('Đơn hàng giao trong ', 'Orders arrive within ') + SHOP.shipDays + L(' ngày làm việc. Phí giao ', ' working days. Delivery costs ') + money(SHOP.shipFee) + L(', miễn phí cho đơn từ ', ', free on orders from ') + money(SHOP.freeShip) + '.'];
+  if (has(/doi tra|tra hang|hoan|return|refund|loi/)) return [L('Mẹ có thể đổi trong ', 'You can exchange within ') + SHOP.returnDays + L(' ngày nếu sản phẩm lỗi do sản xuất hoặc giao nhầm. Giữ nguyên hộp và nhắn shop kèm mã đơn nhé.', ' days for a manufacturing fault or a wrong item. Keep the box and message us with your order code.')];
+  if (has(/thanh toan|chuyen khoan|cod|pay|tra tien/)) return [L('Mẹ có thể thanh toán khi nhận hàng (COD) hoặc chuyển khoản. Chọn ở bước Gửi đơn hàng trong giỏ quà.', 'Pay cash on delivery or by bank transfer; choose at the Send order step in your cart.')];
+  if (has(/ma giam|giam gia|coupon|discount|khuyen mai|voucher|uu dai/)) { const c = Object.entries(SHOP.coupons)[0]; return [c ? L('Mẹ nhập mã ', 'Use code ') + c[0] + L(' để giảm ', ' for ') + c[1].pct + L('% cho đơn từ ', '% off orders from ') + money(c[1].min) + L(' nhé.', '.') : L('Hiện chưa có mã giảm giá.', 'There is no discount code right now.')]; }
+  if (has(/blind|hop mu|secret|bi mat|16 mau|series/)) return [L('Blind Box Karou Series 1 có 16 mẫu, trong đó có mẫu bí mật “Gặp ZUMI”. Mỗi hộp một figure ngẫu nhiên; combo 6 hộp có khay trưng bày. Bé có thể đánh dấu mẫu đã có ở bảng sưu tầm trong mục Karou.', 'The Karou Series 1 blind box has 16 figures, including the secret “Meeting ZUMI”. Each box holds one random figure; the 6-box combo comes with a display tray. Track your collection in the Karou section.'), list(['kbox', 'kcombo'])];
+  if (has(/ngoai truyen|tale|diorama|book nook|qua cau tuyet|snow globe/)) return [L('Dòng Ngoại truyện Wonderlandia gồm 6 món sắp ra mắt: ', 'Wonderlandia Tales has 6 upcoming pieces: ') + D.TALES.map((t) => t[lang].name).join(', ') + L('. Mẹ bấm “Đọc truyện” để đăng ký nhận tin khi mở bán.', '. Tap “Read tale” to sign up for launch news.')];
+  if (has(/qua|gift|sinh nhat|birthday|tang|trung thu|tet|1\/6/)) return [L('Để tặng, mẹ có thể chọn Hộp quà Wonderlandia (đèn ngủ, sổ, bộ thẻ), Combo 6 hộp mù Karou hoặc Hộp nhạc Quỹ Đạo. Shop có ghi lời chúc theo ghi chú khi đặt hàng.', 'For gifts, try the Wonderlandia Gift Box, the Karou 6-box combo or the Orbit Music Box. We can write your message from the order note.'), list(['gift', 'kcombo', 'music'])];
+  if (has(/karou/)) return [L('Karou là cậu bé tóc cam có túm tóc mầm, mặc áo khoác vàng mù tạt. Shop đang có blind box, thú bông, balo áo khoác và bộ thám hiểm âm thanh của Karou.', 'Karou is the boy with orange hair, a little sprout and a mustard coat. We have his blind box, plush, coat backpack and sound explorer kit.'), list(['kbox', 'kplush', 'bag', 'kexplore'])];
+  if (has(/zumi|wonderbit/)) return [L('ZUMI là Wonderbit đầu tiên, sinh ra từ câu hỏi “Nếu âm thanh có màu sắc thì sao?”. ZUMI biến âm thanh thành màu và học cách lắng nghe từng âm thanh một. Mẹ thử mục “Chạm để nghe màu” cùng bé nhé!', 'ZUMI is the first Wonderbit, born from “What if sounds had colors?”. ZUMI turns sounds into colors and learns to listen one sound at a time. Try “Tap to hear colors” together!'), list(['lamp', 'plush'])];
+  if (has(/phim|video|tap 1|youtube|xem/)) return [L('Tập 1 “ZUMI và những âm thanh có màu” dài 3–5 phút, song ngữ Việt – Anh, sắp ra mắt trên YouTube của BIMORA.', 'Episode 1, “ZUMI and the Colors of Sound”, is 3–5 minutes, in Vietnamese and English, coming soon on BIMORA’s YouTube.')];
+  if (has(/lien he|zalo|sdt|so dien thoai|hotline|contact|fanpage|email/)) return [SHOP.zalo || SHOP.phone ? L('Mẹ liên hệ BIMORA qua ', 'Contact BIMORA at ') + [SHOP.zalo && 'Zalo ' + SHOP.zalo, SHOP.phone, SHOP.email].filter(Boolean).join(', ') + '.' : L('Thông tin liên hệ của shop sẽ sớm được cập nhật ở cuối trang.', 'Contact details will be added at the bottom of the page soon.')];
+  if (has(/dat hang|mua|order|buy|cach dat/)) return [L('Mẹ bấm “Thêm vào giỏ” ở sản phẩm, mở Giỏ quà, rồi bấm “Đặt hàng” và điền thông tin giao hàng. Đơn sẽ được gửi tới BIMORA để shop gọi xác nhận.', 'Tap “Add to cart”, open your cart, then “Check out” and fill in delivery details. The order goes to BIMORA and we call to confirm.')];
+  return [L('ZUMI chưa hiểu câu này lắm. Mẹ có thể hỏi về quà theo độ tuổi, giá sản phẩm, giao hàng, đổi trả, blind box hoặc nhân vật nhé!', 'ZUMI did not quite get that. Ask about gifts by age, prices, delivery, returns, the blind box or the characters!')];
+}
+async function askAI() {
+  if (chatAI === false) return null;
+  try { const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: chatLog.slice(-10), lang }) }); if (!r.ok) { chatAI = false; return null; } const d = await r.json(); if (!d.reply) { chatAI = false; return null; } chatAI = true; return d.reply; } catch (e) { chatAI = false; return null; }
+}
+async function chatSend(text) {
+  text = text.trim(); if (!text) return; meSay(text); $('#chI').value = '';
+  const ty = document.createElement('div'); ty.className = 'msg bot typing'; ty.innerHTML = '<span></span><span></span><span></span>'; $('#chL').appendChild(ty); $('#chL').scrollTop = 1e6;
+  const online = /\.netlify\.app$/.test(location.hostname) || (SHOP.domain && location.hostname.endsWith(SHOP.domain));
+  const ai = online ? await askAI() : null;
+  await new Promise((r) => setTimeout(r, ai ? 0 : 450)); ty.remove();
+  if (ai) { const loc = localAnswer(text); botSay(ai, loc[1]); } else { const a = localAnswer(text); botSay(a[0], a[1]); }
+  chatNote();
+}
+function openChat() { const c = $('#chat'); c.classList.add('on'); if (!chatLog.length) { botSay(L('Chào mẹ và bé! Mình là ZUMI.', 'Hi there! I am ZUMI.') + '\n' + L('Mình có thể gợi ý quà theo tuổi, báo giá, phí giao hàng, đổi trả hay kể về Karou và các ngoại truyện. Mẹ cần gì nào?', 'I can suggest gifts by age, share prices, delivery and returns, or tell you about Karou and the tales. What do you need?')); chatSuggest(); } chatNote(); setTimeout(() => $('#chI').focus(), 50); }
+$('#chF').onsubmit = (e) => { e.preventDefault(); chatSend($('#chI').value); };
 function route() { const h = location.hash; if (h.startsWith('#sp-') && byId(h.slice(4))) showProduct(h.slice(4)); }
 window.addEventListener('hashchange', route);
 applyLang(); route();

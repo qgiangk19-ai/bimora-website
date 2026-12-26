@@ -1,0 +1,7 @@
+# Netlify: trang đã build sẵn trong dist/, hàm chat nằm trong netlify/functions/
+[build]
+  publish = "dist"
+  command = "echo dist da build san"
+
+[functions]
+  directory = "netlify/functions"
