@@ -41,6 +41,8 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<form name="order" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="code"><input name="name"><input name="phone"><input name="address"><input name="payment"><input name="total"><input name="lang"><textarea name="items"></textarea><textarea name="note"></textarea></form>
+<form name="question" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="question"><input name="kid"><input name="lang"></form>
 <a class="sr" href="#cua-hang" style="z-index:99" data-t="skip">Đi tới cửa hàng</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{{DEFS}}</defs></svg>
 
@@ -88,7 +90,6 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
 .hero h1 em{font-style:normal;color:var(--pri)}
 .hero p{font-size:18px;color:var(--soft);max-width:520px;margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
-.trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:500}.trust span{display:flex;align-items:center;gap:8px}
 .art{flex:1 1 460px;position:relative;aspect-ratio:1/.92;max-width:600px}
 .art .b{position:absolute;border-radius:50%}
 .art .z{position:absolute;left:15%;top:11%;width:66%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--card);animation:float 6s ease-in-out infinite;background:#E3CFE6}
@@ -111,11 +112,6 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
     <div class="cta">
       <a class="btn" href="#do-tuoi" data-t="hCta1">Chọn quà theo tuổi</a>
       <a class="btn ghost" href="#xem-phim"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F07A6A"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg><span data-t="hCta2">Xem tập 1 cùng con</span></a>
-    </div>
-    <div class="trust">
-      <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="tr1">Ghi rõ độ tuổi và chất liệu</span></span>
-      <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9v9H8l-4 3z"/><path d="M13 9h7v9l-3-2h-4"/></svg><span data-t="tr2">Song ngữ Việt – Anh</span></span>
-      <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D0583F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span data-t="tr3">Gắn với phim hoạt hình</span></span>
     </div>
   </div>
   <div class="art" aria-hidden="true">
@@ -157,6 +153,7 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
 .sel{min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
 .chip{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .seg{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px}.seg button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;font-weight:600;font-size:14px;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip.clr{border-style:dashed}.chip[hidden]{display:none}
 .chip[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#2B2340}
 .gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:18px}
 .gh h2{font-size:32px;letter-spacing:-.5px}.gh small{color:var(--soft);font-size:13px}
@@ -188,6 +185,7 @@ img.fi{opacity:0;transition:opacity .5s}img.fi.ok{opacity:1}.pic .b.fi.ok{opacit
     <label><span class="sr" data-t="sortL">Sắp xếp</span><select class="sel" id="sort"><option value="feat" data-t="s1">Nổi bật</option><option value="asc" data-t="s2">Giá thấp đến cao</option><option value="desc" data-t="s3">Giá cao đến thấp</option></select></label>
     <div class="seg" role="group" aria-label="Nhân vật" data-ta="whoL"><button data-who="all" aria-pressed="true" data-t="whoAll">Tất cả</button><button data-who="zumi" aria-pressed="false">ZUMI</button><button data-who="karou" aria-pressed="false">Karou</button></div>
     <button class="chip" id="favOnly" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="favOnly">Yêu thích</span></button>
+    <button class="chip clr" id="clearF" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-t="clearF">Xoá bộ lọc</span></button>
   </div>
   <div class="grid" id="grid" aria-live="polite"></div>
 </section>
@@ -541,11 +539,14 @@ function cardHtml(p, i) {
   const fav = favs.includes(p.id);
   return '<article class="card" style="animation-delay:' + Math.min(i, 8) * 50 + 'ms"><div style="position:relative"><button class="pic" data-open="' + p.id + '" aria-label="' + esc(L('Xem chi tiết ', 'View details: ') + F(p, 'name')) + '"><img class="a fi" src="' + src(p.imgs[0]) + '" alt="" width="720" height="900" loading="lazy">' + (p.imgs[1] ? '<img class="b fi" src="' + src(p.imgs[1]) + '" alt="" width="720" height="900" loading="lazy">' : '') + (p.imgs.length > 1 ? '<span class="n2">' + p.imgs.length + L(' góc ảnh', ' views') + '</span>' : '') + '<span class="tag">' + esc(F(p, 'age')) + '</span>' + (p.badge ? '<span class="tag r">' + esc(L(p.badge[0], p.badge[1])) + '</span>' : '') + '</button><button class="heart" data-fav="' + p.id + '" aria-pressed="' + fav + '" aria-label="' + esc(L('Yêu thích ', 'Favourite ') + F(p, 'name')) + '">' + HEART + '</button></div><div class="cb"><h3>' + esc(F(p, 'name')) + '</h3><p>' + esc(F(p, 'line')) + '</p><div class="row"><span><span class="price">' + money(p.price) + '</span>' + (p.was ? ' <s style="color:var(--soft);font-size:13px">' + money(p.was) + '</s>' : '') + '</span><button class="btn add" data-add="' + p.id + '">' + (cart[p.id] ? L('Thêm nữa', 'Add more') + ' (' + cart[p.id] + ')' : L('Thêm vào giỏ', 'Add to cart')) + '</button></div></div></article>';
 }
+const filtered = () => age !== 'all' || who !== 'all' || favOnly || !!q;
+function clearFilters() { age = 'all'; who = 'all'; favOnly = false; q = ''; $('#q').value = ''; renderAges(); renderGrid(); }
 function renderGrid() {
   const r = list(), a = AGES.find((x) => x.id === age);
   $('#gridTitle').textContent = who !== 'all' && !favOnly ? L('Sản phẩm của ', 'Products for ') + (who === 'zumi' ? 'ZUMI' : 'Karou') : favOnly ? L('Món con yêu thích', 'Your favourites') : age === 'all' ? L('Bộ sưu tập Wonderlandia', 'The Wonderlandia collection') : L('Gợi ý cho ', 'Picks for ') + L(a.vi[0], a.en[0]).toLowerCase();
   $('#gridNote').textContent = r.length + ' ' + L('sản phẩm', r.length === 1 ? 'item' : 'items') + (SHOP.samplePrices ? L(' · giá đang là giá mẫu', ' · sample prices') : '');
-  $('#grid').innerHTML = r.length ? r.map(cardHtml).join('') : '<div class="empty"><svg width="110" height="110" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#bz-zumi"/></svg><p>' + (favOnly ? L('Chưa có món yêu thích nào. Bấm hình trái tim trên sản phẩm để lưu lại nhé!', 'No favourites yet. Tap the heart on a product to save it!') : L('ZUMI chưa tìm thấy món nào phù hợp. Thử từ khoá khác nhé!', 'ZUMI could not find a match. Try another word!')) + '</p></div>';
+  $('#grid').innerHTML = r.length ? r.map(cardHtml).join('') : '<div class="empty"><svg width="110" height="110" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#bz-zumi"/></svg><p>' + (favOnly && !favs.length ? L('Chưa có món yêu thích nào. Bấm hình trái tim trên sản phẩm để lưu lại nhé!', 'No favourites yet. Tap the heart on a product to save it!') : L('Không có sản phẩm nào khớp với bộ lọc đang chọn.', 'No products match the current filters.')) + '</p><button class="btn" data-clear="1">' + L('Xoá bộ lọc, xem tất cả', 'Clear filters, show all') + '</button></div>';
+  $('#clearF').hidden = !filtered();
   $('#favOnly').setAttribute('aria-pressed', favOnly);
   document.querySelectorAll('[data-who]').forEach((b) => { if (b.closest('.seg')) b.setAttribute('aria-pressed', b.dataset.who === who); });
 }
@@ -617,8 +618,8 @@ function showProduct(id) {
 function showCheckout() {
   const st = subtotal(), ds = discount(st), sh = ship(st), tot = st - ds + sh;
   if (!st) { closeAll(); return; }
-  $('#co').innerHTML = '<form class="co" id="coForm" novalidate><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 id="coH">' + L('Thông tin giao hàng', 'Delivery details') + '</h3><button type="button" class="x" data-close aria-label="' + L('Đóng', 'Close') + '">' + X + '</button></div><div class="two"><label>' + L('Họ tên người nhận', 'Recipient name') + '<input id="cn" autocomplete="name" required></label><label>' + L('Số điện thoại', 'Phone number') + '<input id="cp" type="tel" autocomplete="tel" inputmode="tel" required></label></div><label>' + L('Địa chỉ giao hàng', 'Delivery address') + '<input id="ca" autocomplete="street-address" required></label><label>' + L('Ghi chú (gói quà, lời chúc cho bé…)', 'Note (gift wrap, a message for your child…)') + '<textarea id="cnote"></textarea></label><div><span style="font-size:14px;font-weight:600">' + L('Thanh toán', 'Payment') + '</span><div class="pay" style="margin-top:6px"><label><input type="radio" name="pay" value="cod" checked>' + L('Khi nhận hàng (COD)', 'Cash on delivery') + '</label><label><input type="radio" name="pay" value="bank">' + L('Chuyển khoản', 'Bank transfer') + '</label></div></div><div class="sum big" style="margin-top:4px"><span>' + L('Tổng cộng', 'Total') + '</span><span>' + money(tot) + '</span></div><div class="err" id="coErr" role="alert"></div><button class="btn">' + L('Tạo đơn hàng', 'Create order') + '</button></form>';
-  $('#coForm').onsubmit = (e) => {
+  $('#co').innerHTML = '<form class="co" id="coForm" novalidate><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 id="coH">' + L('Thông tin giao hàng', 'Delivery details') + '</h3><button type="button" class="x" data-close aria-label="' + L('Đóng', 'Close') + '">' + X + '</button></div><div class="two"><label>' + L('Họ tên người nhận', 'Recipient name') + '<input id="cn" autocomplete="name" required></label><label>' + L('Số điện thoại', 'Phone number') + '<input id="cp" type="tel" autocomplete="tel" inputmode="tel" required></label></div><label>' + L('Địa chỉ giao hàng', 'Delivery address') + '<input id="ca" autocomplete="street-address" required></label><label>' + L('Ghi chú (gói quà, lời chúc cho bé…)', 'Note (gift wrap, a message for your child…)') + '<textarea id="cnote"></textarea></label><div><span style="font-size:14px;font-weight:600">' + L('Thanh toán', 'Payment') + '</span><div class="pay" style="margin-top:6px"><label><input type="radio" name="pay" value="cod" checked>' + L('Khi nhận hàng (COD)', 'Cash on delivery') + '</label><label><input type="radio" name="pay" value="bank">' + L('Chuyển khoản', 'Bank transfer') + '</label></div></div><div class="sum big" style="margin-top:4px"><span>' + L('Tổng cộng', 'Total') + '</span><span>' + money(tot) + '</span></div><div class="err" id="coErr" role="alert"></div><button class="btn">' + L('Gửi đơn hàng', 'Send order') + '</button></form>';
+  $('#coForm').onsubmit = async (e) => {
     e.preventDefault();
     const v = (s) => $(s).value.trim();
     if (!v('#cn') || !v('#ca') || !/^[0-9 +().-]{9,15}$/.test(v('#cp'))) { $('#coErr').textContent = L('Vui lòng điền họ tên, số điện thoại hợp lệ và địa chỉ.', 'Please enter a name, a valid phone number and an address.'); return; }
@@ -626,15 +627,28 @@ function showCheckout() {
     const bank = $('input[name=pay]:checked').value === 'bank';
     const lines = Object.entries(cart).map(([k, n]) => '• ' + F(byId(k), 'name') + ' × ' + n + ' = ' + money(byId(k).price * n));
     const txt = L('ĐƠN HÀNG BIMORA ', 'BIMORA ORDER ') + code + '\n' + lines.join('\n') + '\n' + L('Tạm tính: ', 'Subtotal: ') + money(st) + (ds ? '\n' + L('Giảm giá ', 'Discount ') + coupon + ': −' + money(ds) : '') + '\n' + L('Phí giao: ', 'Delivery: ') + (sh ? money(sh) : L('Miễn phí', 'Free')) + '\n' + L('Tổng: ', 'Total: ') + money(tot) + '\n\n' + L('Người nhận: ', 'Recipient: ') + v('#cn') + '\n' + L('Điện thoại: ', 'Phone: ') + v('#cp') + '\n' + L('Địa chỉ: ', 'Address: ') + v('#ca') + '\n' + L('Thanh toán: ', 'Payment: ') + (bank ? L('Chuyển khoản', 'Bank transfer') : L('Khi nhận hàng (COD)', 'Cash on delivery')) + (v('#cnote') ? '\n' + L('Ghi chú: ', 'Note: ') + v('#cnote') : '');
+    const btn = $('#coForm button.btn'); btn.disabled = true; btn.textContent = L('Đang gửi đơn…', 'Sending…');
+    const ok = await sendForm('order', { code, name: v('#cn'), phone: v('#cp'), address: v('#ca'), payment: bank ? 'bank' : 'cod', total: money(tot), lang, items: lines.join('\n') + (ds ? '\n' + L('Giảm giá ', 'Discount ') + coupon + ': −' + money(ds) : ''), note: v('#cnote') });
     const bk = SHOP.bank;
-    $('#co').innerHTML = '<div class="co"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 id="coH">' + L('Gần xong rồi!', 'Almost done!') + '</h3><button type="button" class="x" data-close aria-label="' + L('Đóng', 'Close') + '">' + X + '</button></div><p style="margin:0;color:var(--soft)">' + L('Đơn hàng chưa được gửi tự động. Mẹ sao chép nội dung dưới đây và gửi cho BIMORA', 'Your order has not been sent yet. Copy it below and send it to BIMORA') + (SHOP.zalo ? L(' qua Zalo', ' on Zalo') : L(' qua Zalo hoặc fanpage', ' on Zalo or our page')) + L(' để shop xác nhận.', ' so we can confirm it.') + '</p><pre class="ord" id="ordTxt"></pre>' + (bank && bk.account ? '<div class="box" style="background:var(--aqua)"><b>' + L('Chuyển khoản', 'Bank transfer') + ':</b> ' + esc(bk.name) + ' · ' + esc(bk.account) + ' · ' + esc(bk.holder) + '<br>' + L('Nội dung: ', 'Reference: ') + code + '</div>' : '') + '<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="cpOrd">' + L('Sao chép đơn hàng', 'Copy order') + '</button>' + (SHOP.zalo ? '<a class="btn ghost" href="https://zalo.me/' + esc(SHOP.zalo) + '">' + L('Mở Zalo ', 'Open Zalo ') + esc(SHOP.zalo) + '</a>' : '') + '</div></div>';
-    $('#ordTxt').textContent = txt; confetti();
+    if (ok) {
+      $('#co').innerHTML = '<div class="co"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 id="coH">' + L('BIMORA đã nhận đơn!', 'BIMORA got your order!') + '</h3><button type="button" class="x" data-close aria-label="' + L('Đóng', 'Close') + '">' + X + '</button></div><p style="margin:0;color:var(--soft)">' + L('Mã đơn ', 'Order code ') + '<b>' + code + '</b>. ' + L('Shop sẽ gọi số ', 'We will call ') + esc(v('#cp')) + L(' để xác nhận đơn. Cảm ơn mẹ!', ' to confirm your order. Thank you!') + '</p><pre class="ord" id="ordTxt"></pre>' + (bank && bk.account ? '<div class="box" style="background:var(--aqua)"><b>' + L('Chuyển khoản', 'Bank transfer') + ':</b> ' + esc(bk.name) + ' · ' + esc(bk.account) + ' · ' + esc(bk.holder) + '<br>' + L('Nội dung: ', 'Reference: ') + code + '</div>' : '') + '<button class="btn ghost" data-close>' + L('Tiếp tục mua sắm', 'Keep shopping') + '</button></div>';
+      $('#ordTxt').textContent = txt; confetti();
+      for (const k in cart) delete cart[k]; coupon = null; store.set('bimora-coupon', null); save(); renderCart(); renderGrid();
+      $('#co').querySelector('.x').focus();
+      return;
+    }
+    $('#co').innerHTML = '<div class="co"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 id="coH">' + L('Chưa gửi được đơn tự động', 'The order could not be sent') + '</h3><button type="button" class="x" data-close aria-label="' + L('Đóng', 'Close') + '">' + X + '</button></div><p style="margin:0;color:var(--soft)">' + L('Đơn hàng chưa đến được BIMORA. Mẹ sao chép nội dung dưới đây và gửi cho shop', 'Your order has not reached BIMORA. Copy it below and send it to us') + (SHOP.zalo ? L(' qua Zalo', ' on Zalo') : L(' qua Zalo hoặc fanpage', ' on Zalo or our page')) + L(' để shop xác nhận.', ' so we can confirm it.') + '</p><pre class="ord" id="ordTxt"></pre>' + (bank && bk.account ? '<div class="box" style="background:var(--aqua)"><b>' + L('Chuyển khoản', 'Bank transfer') + ':</b> ' + esc(bk.name) + ' · ' + esc(bk.account) + ' · ' + esc(bk.holder) + '<br>' + L('Nội dung: ', 'Reference: ') + code + '</div>' : '') + '<div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="cpOrd">' + L('Sao chép đơn hàng', 'Copy order') + '</button>' + (SHOP.zalo ? '<a class="btn ghost" href="https://zalo.me/' + esc(SHOP.zalo) + '">' + L('Mở Zalo ', 'Open Zalo ') + esc(SHOP.zalo) + '</a>' : '') + '</div></div>';
+    $('#ordTxt').textContent = txt;
     $('#cpOrd').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast(L('Đã sao chép đơn hàng. Cảm ơn mẹ!', 'Order copied. Thank you!')); for (const k in cart) delete cart[k]; coupon = null; store.set('bimora-coupon', null); save(); renderCart(); renderGrid(); } catch (err) { toast(L('Không sao chép được, mẹ hãy chọn và sao chép thủ công', 'Could not copy; please select and copy it')); } };
     $('#co').querySelector('.x').focus();
   };
   open('#coOv');
 }
 
+async function sendForm(name, data) {
+  if (!/\.netlify\.app$/.test(location.hostname) && !(SHOP.domain && location.hostname.endsWith(SHOP.domain))) return false;
+  try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(Object.assign({ 'form-name': name }, data)).toString() }); return r.ok; } catch (e) { return false; }
+}
 function setupGallery(k) {
   const t = $('#gt'); if (!t) return;
   const go = (i) => t.scrollTo({ left: Math.max(0, Math.min(k - 1, i)) * t.clientWidth, behavior: RM ? 'auto' : 'smooth' });
@@ -665,6 +679,7 @@ document.addEventListener('click', (e) => {
   const ds = t.dataset;
   if (ds.lang) { lang = ds.lang; store.set('bimora-lang', lang); applyLang(); return; }
   if (ds.fig) { const n = +ds.fig, i = owned.indexOf(n); if (i < 0) owned.push(n); else owned.splice(i, 1); store.set('bimora-figs', owned); renderFigs(); if (i < 0) toast(n === 16 ? L('Wow! Con đã tìm thấy mẫu bí mật!', 'Wow! You found the secret figure!') : owned.length === 16 ? L('Hoàn thành bộ sưu tập!', 'Collection complete!') : L('Đã thêm vào bộ sưu tập', 'Added to your collection')); if (i < 0 && (n === 16 || owned.length === 16)) confetti(); return; }
+  if (ds.clear || t.id === 'clearF') { clearFilters(); return; }
   if (ds.who) { who = ds.who; favOnly = false; renderGrid(); if (!t.closest('.seg')) $('#cua-hang').scrollIntoView({ block: 'start' }); return; }
   if (ds.age) { age = ds.age; favOnly = false; renderAges(); renderGrid(); $('#cua-hang').scrollIntoView({ block: 'start' }); return; }
   if (ds.add) { addItem(ds.add, 1, t); return; }
@@ -687,12 +702,15 @@ document.addEventListener('keydown', (e) => {
 });
 let qt; $('#q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim(); renderGrid(); }, 150); });
 $('#sort').addEventListener('change', (e) => { sort = e.target.value; renderGrid(); });
-$('#askForm').onsubmit = (e) => {
+$('#askForm').onsubmit = async (e) => {
   e.preventDefault();
   const qq = $('#aq').value.trim(), kid = $('#kid').value.trim(); if (!qq) return;
+  const qb = $('#askForm .btn'); qb.disabled = true;
+  const sent = await sendForm('question', { question: qq, kid, lang });
   const txt = L('Câu hỏi gửi Wonderlandia: “', 'A question for Wonderlandia: “') + qq + '”' + (kid ? ' (' + kid + ')' : '');
   $('#askBox').innerHTML = '<div class="seed"><svg width="90" height="90" viewBox="60 70 110 110" aria-hidden="true"><circle cx="112" cy="122" r="46" fill="#FFF3D1" opacity=".35"/><ellipse cx="112" cy="122" rx="20" ry="25" fill="#FFC94D"/><ellipse cx="105" cy="113" rx="5" ry="7" fill="#FFF3D1"/><path d="M112 98q4 -16 22 -16q-4 16 -22 16z" fill="#7BC47F"/></svg><div style="flex:1 1 200px"><div style="font:700 20px/1.2 \'Baloo 2\'">' + L('Câu hỏi đã thành hạt ý tưởng!', 'Your question became an idea seed!') + '</div><div id="seedQ" style="color:#CFC6E2;margin:6px 0 12px"></div><button class="btn" id="cpQ" style="background:#FFC94D;color:#2B2340">' + L('Sao chép để gửi BIMORA', 'Copy to send to BIMORA') + '</button></div></div>';
   $('#seedQ').textContent = '“' + qq + '”';
+  if (sent) { $('#cpQ').hidden = true; $('#seedQ').insertAdjacentHTML('afterend', '<div style="color:#9FD8DC;font-weight:600">' + L('Đã gửi tới BIMORA. Cảm ơn bé!', 'Sent to BIMORA. Thank you!') + '</div>'); }
   $('#cpQ').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast(L('Đã sao chép câu hỏi', 'Question copied')); } catch (err) { toast(L('Không sao chép được', 'Could not copy')); } };
 };
 if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }); document.querySelectorAll('.rv').forEach((el) => io.observe(el)); } else document.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));

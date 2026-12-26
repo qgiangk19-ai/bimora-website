@@ -8,7 +8,7 @@ SITE = 'https://bimora.netlify.app'   # đổi khi có tên miền thật
 SHOP = {
     'zalo': '', 'phone': '', 'email': '',
     'facebook': '', 'youtube': '', 'shopee': '',
-    'freeShip': 500000, 'shipFee': 30000,
+    'domain': '', 'freeShip': 500000, 'shipFee': 30000,
     'shipDays': '2–5', 'returnDays': '7',
     'samplePrices': True,
     'bank': {'name': '', 'account': '', 'holder': ''},
@@ -113,7 +113,7 @@ EN = {
  'hLead':'In Wonderlandia, every child’s question brings a new friend to life. Bring ZUMI home so you and your child can wonder, play and learn in Vietnamese and English together.',
  'hCta1':'Find a gift by age','hCta2':'Watch episode 1 together','tr1':'Clear ages and materials','tr2':'Vietnamese – English','tr3':'From the animated series',
  'aTitle':'How old is your little one?','aLead':'Pick an age to see what suits them best.',
- 'searchL':'Search products','searchP':'Search night light, plush, gifts…','sortL':'Sort','s1':'Featured','s2':'Price: low to high','s3':'Price: high to low','favOnly':'Favourites',
+ 'searchL':'Search products','searchP':'Search night light, plush, gifts…','sortL':'Sort','s1':'Featured','s2':'Price: low to high','s3':'Price: high to low','favOnly':'Favourites','clearF':'Clear filters',
  'zEb':'Meet the character','zLead':'The very first Wonderbit of Wonderlandia: one big eye among asymmetric orbit rings, born from a child’s question.',
  'zQ':'Origin question','zQv':'“What if sounds had colors?”','zA':'Power','zAv':'Feels sounds and turns them into colors.','zC':'First challenge','zCv':'Makes too many colors at once and Wonderlandia turns into chaos.','zL':'What ZUMI learns','zLv':'Listening to one sound at a time creates harmony.',
  'bTitle':'How is a Wonderbit born?',

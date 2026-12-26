@@ -43,7 +43,8 @@ bimora-website/
 - 12 sản phẩm, lọc theo độ tuổi và nhân vật (ZUMI / Karou), tìm kiếm có dấu hoặc không dấu, sắp xếp theo giá.
 - Trang chi tiết sản phẩm với thư viện ảnh nhiều góc (vuốt, mũi tên, ảnh nhỏ, phóng to khi rê chuột), gợi ý tặng kèm.
 - Danh sách yêu thích, giỏ hàng (tăng giảm số lượng, mua kèm, thanh miễn phí giao hàng, mã giảm giá).
-- Tạo đơn hàng có mã đơn, sao chép để gửi shop qua Zalo.
+- Gửi đơn hàng và câu hỏi của bé tự động qua Netlify Forms (cần bật Form detection); nếu không gửi được, trang hiện nội dung đơn để sao chép gửi qua Zalo.
+- Bộ lọc độ tuổi, nhân vật, yêu thích, từ khoá kết hợp được với nhau, có nút Xoá bộ lọc.
 - Bảng sưu tầm 16 figure Blind Box Karou Series 1 với mẫu bí mật.
 - Giới thiệu nhân vật ZUMI, Karou, quy trình “Một Wonderbit ra đời”, video tập 1, góc của mẹ, hỏi đáp, ô gửi câu hỏi của bé.
 - Hiệu ứng: hiện dần khi cuộn, ZUMI nhìn theo con trỏ, vòng màu khi chạm, thẻ nghiêng 3D, pháo giấy; tự tắt khi người dùng bật giảm chuyển động.
@@ -51,7 +52,7 @@ bimora-website/
 
 ## Hạn chế hiện tại
 
-1. **Chưa có backend:** đơn hàng và câu hỏi của bé không được gửi tự động về shop; khách phải sao chép nội dung và tự gửi qua Zalo/fanpage.
+1. **Backend đơn giản:** đơn hàng và câu hỏi gửi qua Netlify Forms, chỉ chạy khi web đặt trên Netlify và đã bật Form detection; shop xem đơn trong trang quản lý Netlify hoặc email thông báo, chưa có hệ thống xử lý đơn và trạng thái đơn.
 2. **Chưa thanh toán trực tuyến:** chỉ có COD và chuyển khoản thủ công, chưa tích hợp VNPay, MoMo hay thẻ.
 3. **Chưa có quản trị:** không có trang admin, quản lý kho, tài khoản khách hàng hay lịch sử đơn; thêm hoặc sửa sản phẩm phải sửa code rồi build lại.
 4. **Dữ liệu mẫu:** giá, phí giao hàng, mã giảm giá ZUMI10, thời gian giao và chính sách đổi trả là số liệu mẫu; thông tin liên hệ (Zalo, email, fanpage) còn trống.
