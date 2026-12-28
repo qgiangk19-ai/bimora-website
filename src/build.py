@@ -157,6 +157,15 @@ EN.update({
  'tmEb':'Free printables','tmTitle':'ZUMI and Karou coloring pages','tmLead':'Five A4 pages to print: ZUMI and the orbit rings, Karou playing ball, the paper plane, color the sounds and draw your own Wonderbit. Bilingual and lovely in black and white.','tmDl':'Download 5 coloring pages (PDF)','tmOpen':'Open to print',
 })
 
+EN.update({
+ 'hCta2':'Play with ZUMI','nGift':'Gifts','nPlay':'Play with ZUMI','d1':'12 toys and gifts with ZUMI and Karou','d2':'Gift boxes, build your own, talking cards','d3':'5 sound and color games','d4':'Map, characters and tales','doorsA':'Quick links',
+ 'gTabs':'Gifts','gTabsL':'Ready-made gift boxes, build-your-own boxes and talking gift cards.','tGift':'Wonderlandia Gift Box','tBox':'Build a gift box','tVoice':'Talking card',
+ 'pTabs':'Play with ZUMI','pTabsL':'Five sound and color games for kids. Pick one to start.','tSnd':'Tap to hear colors','tPm':'Sound Studio','tName':'Name Song','tBb':'Karou blind box','tColor':'Coloring',
+ 'wTabs':'Wonderlandia','wSub':'Characters and stories','tZumi':'Meet ZUMI','tKarou':'Meet Karou','tWatch':'Episode 1',
+ 'mTabs':'For parents','mTabsL':'Everyday play tips, gift-buying answers and a place to send your child’s question.','tTips':'Play tips','tFaq':'FAQ','tAsk':'Your child’s question',
+ 'bnA':'Quick navigation','bnShop':'Shop','bnGift':'Gifts','bnPlay':'Play','bnWorld':'World','bnCart':'Cart','ftFun':'Fun','ageL':'Age',
+})
+
 
 FIGS = [['Chào buổi sáng','Good morning'],['Giờ học bài','Study time'],['Đọc sách','Reading'],['Bữa sáng','Breakfast'],['Uống sữa','Milk time'],['Đá bóng','Playing ball'],['Ăn vặt','Snack time'],['Đến trường','Off to school'],['Tô màu','Coloring'],['Khóc nhè','Teary moment'],['Ngủ gật','Sleepy head'],['Máy bay giấy','Paper airplane'],['Tưới cây','Watering'],['Ngày mưa','Rainy day'],['Bánh ngọt','Treat time'],['Bí mật: Gặp ZUMI','Secret: Meeting ZUMI']]
 DATA = {'TALES':[dict(t, svg=SCENES[t['id']]) for t in TALES],'FIGS':FIGS,'SHOP':SHOP,'P':P,'EN':EN,'AGES':AGES,'TIPS':TIPS,'FAQ':FAQ,'BORN':BORN}
