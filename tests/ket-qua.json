@@ -1,0 +1,178 @@
+[
+ {
+  "tc": "TC01",
+  "feature": "Tìm kiếm không dấu",
+  "data": "Từ khoá \"den ngu\"",
+  "expect": "2 kết quả có nhắc tới đèn ngủ: Đèn ngủ ZUMI và Hộp quà (có đèn ngủ bên trong)",
+  "actual": "2 kết quả: Đèn ngủ ZUMI “Nghe là đổi màu”, Hộp quà Wonderlandia",
+  "pass": true
+ },
+ {
+  "tc": "TC02",
+  "feature": "Lọc theo tuổi",
+  "data": "Chọn 0–2 tuổi",
+  "expect": "Chỉ hiện 3 món cho 0–2 tuổi",
+  "actual": "3 món: Tháp xếp vòng ZUMI, Thú bông cảm giác ZUMI, Thẻ song ngữ “Âm thanh có màu”",
+  "pass": true
+ },
+ {
+  "tc": "TC03",
+  "feature": "Lọc theo nhân vật",
+  "data": "Chọn Karou",
+  "expect": "5 món của Karou",
+  "actual": "5 món",
+  "pass": true
+ },
+ {
+  "tc": "TC04",
+  "feature": "Sắp xếp giá",
+  "data": "Giá thấp đến cao",
+  "expect": "Món đầu là Sổ câu hỏi 159.000 ₫",
+  "actual": "Món đầu: Sổ câu hỏi “What if…?”",
+  "pass": true
+ },
+ {
+  "tc": "TC05",
+  "feature": "Giỏ hàng và phí giao",
+  "data": "1 Sổ câu hỏi (159.000 ₫)",
+  "expect": "Tổng 189.000 ₫ (cộng phí giao 30.000 ₫)",
+  "actual": "Tổng cộng 189.000 ₫",
+  "pass": true
+ },
+ {
+  "tc": "TC06",
+  "feature": "Mã giảm giá dưới mức tối thiểu",
+  "data": "ZUMI10 với đơn 159.000 ₫",
+  "expect": "Báo mã áp dụng cho đơn từ 300.000 ₫",
+  "actual": "Mã áp dụng cho đơn từ 300.000 ₫",
+  "pass": true
+ },
+ {
+  "tc": "TC07",
+  "feature": "Mã giảm giá hợp lệ",
+  "data": "ZUMI10 với Đèn ngủ 590.000 ₫",
+  "expect": "Giảm 59.000 ₫, miễn phí giao, tổng 531.000 ₫",
+  "actual": "590.000 ₫ −59.000 ₫ 531.000 ₫",
+  "pass": true
+ },
+ {
+  "tc": "TC08",
+  "feature": "Kiểm tra form đặt hàng",
+  "data": "Bấm Gửi khi để trống",
+  "expect": "Báo lỗi yêu cầu điền đủ thông tin",
+  "actual": "Vui lòng điền họ tên, số điện thoại hợp lệ và địa chỉ.",
+  "pass": true
+ },
+ {
+  "tc": "TC09",
+  "feature": "Số điện thoại sai",
+  "data": "Điện thoại \"abc\"",
+  "expect": "Báo lỗi số điện thoại",
+  "actual": "Vui lòng điền họ tên, số điện thoại hợp lệ và địa chỉ.",
+  "pass": true
+ },
+ {
+  "tc": "TC10",
+  "feature": "Gửi đơn ngoài Netlify",
+  "data": "Đủ thông tin, chạy ở máy cá nhân",
+  "expect": "Hiện nội dung đơn để sao chép (không mất đơn)",
+  "actual": "Chưa gửi được đơn tự động",
+  "pass": true
+ },
+ {
+  "tc": "TC11",
+  "feature": "Tìm quà cho bé 0–2 tuổi",
+  "data": "Tuổi 0–2, trên 600 nghìn, sinh nhật",
+  "expect": "Chỉ gợi ý món dành cho 0–2 tuổi",
+  "actual": "Gợi ý: plush, stacker, cards",
+  "pass": true
+ },
+ {
+  "tc": "TC12",
+  "feature": "Tự ghép hộp quà",
+  "data": "Đèn ngủ + Thú bông Karou + Thẻ (1.179.000 ₫)",
+  "expect": "Giá hộp 1.061.000 ₫ (giảm 10%)",
+  "actual": "Giá hộp 1.061.000 ₫",
+  "pass": true
+ },
+ {
+  "tc": "TC13",
+  "feature": "Giới hạn 3 món mỗi hộp",
+  "data": "Chọn thêm món thứ 4",
+  "expect": "Các món còn lại bị khoá",
+  "actual": "Nút Balo bị khoá",
+  "pass": true
+ },
+ {
+  "tc": "TC14",
+  "feature": "Thêm hộp vào giỏ",
+  "data": "Bấm Thêm hộp quà vào giỏ",
+  "expect": "Giỏ có 1 hộp gồm 3 món",
+  "actual": "{\"box-lamp.kplush.cards\":1}",
+  "pass": true
+ },
+ {
+  "tc": "TC15",
+  "feature": "Hộp mù: giới hạn lượt",
+  "data": "Mở 3 lần trong ngày",
+  "expect": "Nút bị khoá, báo hết lượt",
+  "actual": "Hết lượt hôm nay, mai bé quay lại nhé",
+  "pass": true
+ },
+ {
+  "tc": "TC16",
+  "feature": "Bài hát tên bé",
+  "data": "Tên \"Bông\"",
+  "expect": "4 nốt: B Ô N G",
+  "actual": "Nốt: B Ô N G",
+  "pass": true
+ },
+ {
+  "tc": "TC17",
+  "feature": "Chat khi không có AI",
+  "data": "\"ZUMI là ai?\" (máy cá nhân, không có /api/chat)",
+  "expect": "Trả lời về nhân vật ZUMI, không nhầm sang đèn ngủ",
+  "actual": "ZUMI là Wonderbit đầu tiên, sinh ra từ câu hỏi “Nếu âm thanh có màu sắ…",
+  "pass": true
+ },
+ {
+  "tc": "TC18",
+  "feature": "Đổi ngôn ngữ",
+  "data": "Bấm EN",
+  "expect": "Menu chuyển sang tiếng Anh",
+  "actual": "Mục đầu: Shop",
+  "pass": true
+ },
+ {
+  "tc": "TC19",
+  "feature": "Link sâu tới thẻ",
+  "data": "Mở /#phong-mau",
+  "expect": "Tự mở thẻ Phòng màu",
+  "actual": "Thẻ đang mở",
+  "pass": true
+ },
+ {
+  "tc": "TC20",
+  "feature": "Trang riêng sản phẩm",
+  "data": "Mở /san-pham/lamp/, bấm Thêm vào giỏ",
+  "expect": "Tiêu đề đúng, giỏ dùng chung có lamp",
+  "actual": "Đèn ngủ ZUMI “Nghe là đổi màu” – BIMORA Little Cosmos · giỏ {\"lamp\":1}",
+  "pass": true
+ },
+ {
+  "tc": "TC21",
+  "feature": "Giao diện điện thoại",
+  "data": "Màn hình 390 × 844",
+  "expect": "Không tràn ngang, có thanh điều hướng dưới",
+  "actual": "Chiều rộng trang 390px, thanh dưới hiện",
+  "pass": true
+ },
+ {
+  "tc": "TC22",
+  "feature": "Không có lỗi JavaScript",
+  "data": "Toàn bộ các lượt trên",
+  "expect": "0 lỗi trên trang",
+  "actual": "0 lỗi",
+  "pass": true
+ }
+]
