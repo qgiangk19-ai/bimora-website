@@ -1,0 +1,9 @@
+{
+  "name": "bimora-website",
+  "private": true,
+  "description": "BIMORA Little Cosmos – web bán hàng và hàm Netlify (chat AI, thiệp biết nói)",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

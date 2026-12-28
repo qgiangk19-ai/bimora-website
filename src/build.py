@@ -146,6 +146,17 @@ EN.update({
  'bedH':'It’s bedtime','bedP':'The lights are on in Wonderlandia. Read “Stargazing Night” with ZUMI, then sleep tight!','bedRead':'Read the tale','bedLater':'Later',
 })
 
+EN.update({
+ 'bxEb':'Build a gift box','bxTitle':'Build your own gift box','bxLead':'Pick any 3 items and we pack them in one box with a ribbon, 10% off. Add a message or a talking card to make it extra special.',
+ 'bxMsgL':'Card message','bxMsgP':'Message printed on the card (optional)','bxAdd':'Add the gift box to cart','bxVc':'Add a talking card →',
+ 'vcCardT':'Talking gift card','vcCardS':'Scan to hear the message','vcQRe':'Your QR code appears here','vcEb':'Talking gift card','vcTitle':'Put your voice inside the gift',
+ 'vcLead':'Mum, Dad or the grandparents record a message right here, up to 30 seconds. We print a QR code on the card in the gift box. Your child scans it to hear the message while ZUMI turns the voice into colorful fireworks.',
+ 'vcFrom':'From','vcFromP':'e.g. Grandma','vcTo':'Child’s name','vcToP':'e.g. Bông','vcPlay':'Play back','vcSave':'Save card','vs1':'1. Record','vs2':'2. Play back','vs3':'3. Save and get the QR code',
+ 'vcOk':'Your card is ready!','vcOkL':'It will be attached to your next order and we will print the QR code on the paper card.','vcOpen':'Open the card','vcCopy':'Copy link','vcNew':'Record a new one','vcPriv':'Only people with the QR code or link can hear the message.',
+ 'bbT':'Open a blind box online','bbL':'Your child gets 3 tries a day. Shake the box, open the lid and see which Karou appears! New figures join the collection above.','bbGo':'Shake and open',
+ 'tmEb':'Free printables','tmTitle':'ZUMI and Karou coloring pages','tmLead':'Five A4 pages to print: ZUMI and the orbit rings, Karou playing ball, the paper plane, color the sounds and draw your own Wonderbit. Bilingual and lovely in black and white.','tmDl':'Download 5 coloring pages (PDF)','tmOpen':'Open to print',
+})
+
 
 FIGS = [['Chào buổi sáng','Good morning'],['Giờ học bài','Study time'],['Đọc sách','Reading'],['Bữa sáng','Breakfast'],['Uống sữa','Milk time'],['Đá bóng','Playing ball'],['Ăn vặt','Snack time'],['Đến trường','Off to school'],['Tô màu','Coloring'],['Khóc nhè','Teary moment'],['Ngủ gật','Sleepy head'],['Máy bay giấy','Paper airplane'],['Tưới cây','Watering'],['Ngày mưa','Rainy day'],['Bánh ngọt','Treat time'],['Bí mật: Gặp ZUMI','Secret: Meeting ZUMI']]
 DATA = {'TALES':[dict(t, svg=SCENES[t['id']]) for t in TALES],'FIGS':FIGS,'SHOP':SHOP,'P':P,'EN':EN,'AGES':AGES,'TIPS':TIPS,'FAQ':FAQ,'BORN':BORN}
@@ -153,8 +164,77 @@ DATA = {'TALES':[dict(t, svg=SCENES[t['id']]) for t in TALES],'FIGS':FIGS,'SHOP'
 LD = {'@context':'https://schema.org','@graph':[
   {'@type':'Organization','name':'BIMORA Little Cosmos','url':SITE+'/','logo':SITE+'/favicon.svg'},
   {'@type':'WebSite','name':'BIMORA Little Cosmos','url':SITE+'/','inLanguage':['vi','en']},
-  {'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'item':{'@type':'Product','name':p['vi']['name'],'description':p['vi']['idea'],'image':SITE+'/assets/p/'+p['imgs'][0]+'.webp','brand':{'@type':'Brand','name':'BIMORA Little Cosmos'},'url':SITE+'/#sp-'+p['id'],'offers':{'@type':'Offer','price':p['price'],'priceCurrency':'VND','availability':'https://schema.org/InStock'}}} for i,p in enumerate(P)]}
+  {'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'item':{'@type':'Product','name':p['vi']['name'],'description':p['vi']['idea'],'image':SITE+'/assets/p/'+p['imgs'][0]+'.webp','brand':{'@type':'Brand','name':'BIMORA Little Cosmos'},'url':SITE+'/san-pham/'+p['id']+'/','offers':{'@type':'Offer','price':p['price'],'priceCurrency':'VND','availability':'https://schema.org/InStock'}}} for i,p in enumerate(P)]}
 ]}
+
+def money_vi(n): return f'{n:,}'.replace(',', '.') + ' ₫'
+
+def og_image(p, path):
+    """Ảnh chia sẻ 1200×630 cho từng sản phẩm (cần Pillow và font trong src/tools/fonts)."""
+    from PIL import Image, ImageDraw, ImageFont
+    F = HERE / 'tools' / 'fonts'
+    im = Image.new('RGB', (1200, 630), '#FFF8F0'); d = ImageDraw.Draw(im)
+    d.ellipse((780, -160, 1360, 420), fill='#EFE6FF'); d.ellipse((-120, 470, 220, 810), fill='#E2F5F6')
+    ph = Image.open(HERE / 'static' / 'assets' / 'p' / (p['imgs'][0] + '.webp')).convert('RGB')
+    s = 560 / ph.height; ph = ph.resize((int(ph.width * s), 560), Image.LANCZOS)
+    mask = Image.new('L', ph.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, ph.width, ph.height), 40, fill=255)
+    im.paste(ph, (40, 35), mask)
+    x0 = 40 + ph.width + 50; w = 1200 - x0 - 50
+    fb = lambda sz: ImageFont.truetype(str(F / 'baloo-2.ttf'), sz); fr = lambda sz: ImageFont.truetype(str(F / 'be-vietnam-pro.ttf'), sz)
+    d.text((x0, 70), 'BIMORA Little Cosmos', font=fr(26), fill='#6A4BC4')
+    words, lines, cur, sz = p['vi']['name'].split(), [], '', 64
+    while True:
+        lines, cur = [], ''
+        for wd in words:
+            t = (cur + ' ' + wd).strip()
+            if d.textlength(t, font=fb(sz)) <= w: cur = t
+            else: lines.append(cur); cur = wd
+        lines.append(cur)
+        if len(lines) <= 3 or sz <= 44: break
+        sz -= 6
+    y = 118
+    for ln in lines: d.text((x0, y), ln, font=fb(sz), fill='#2B2340'); y += int(sz * 1.08)
+    lw = []; cur = ''
+    for wd in p['vi']['line'].split():
+        t = (cur + ' ' + wd).strip()
+        if d.textlength(t, font=fr(26)) <= w: cur = t
+        else: lw.append(cur); cur = wd
+    lw.append(cur)
+    y += 14
+    for ln in lw[:3]: d.text((x0, y), ln, font=fr(26), fill='#534A66'); y += 38
+    pr = money_vi(p['price']); tw = d.textlength(pr, font=fb(46))
+    d.rounded_rectangle((x0, 500, x0 + tw + 48, 572), 36, fill='#2B2340'); d.text((x0 + 24, 506), pr, font=fb(46), fill='#FFFFFF')
+    im.save(path, quality=86)
+
+def make_product_pages(js):
+    tpl = (HERE / 'product.html').read_text(encoding='utf-8')
+    import html, urllib.parse
+    E = lambda s: html.escape(str(s), quote=True)
+    who = {'zumi': 'ZUMI · WONDERBITS', 'karou': 'Karou · WONDERBITS'}
+    (pathlib.Path(OUT) / 'og').mkdir(exist_ok=True)
+    for p in P:
+        url = SITE + '/san-pham/' + p['id'] + '/'
+        og = pathlib.Path(OUT) / 'og' / (p['id'] + '.jpg')
+        try: og_image(p, og); ogu = SITE + '/og/' + p['id'] + '.jpg'
+        except Exception as e: print('Bỏ qua ảnh chia sẻ', p['id'], e); ogu = SITE + '/og-image.jpg'
+        rel = [r for r in P if r['id'] in p['pairs']]
+        thumbs = '' if len(p['imgs']) < 2 else '<div class="th">' + ''.join(f'<button data-i="{i}" aria-current="{str(i == 0).lower()}" aria-label="Góc {i + 1}"><img src="/assets/p/{n}-s.webp" width="240" height="300" alt=""></button>' for i, n in enumerate(p['imgs'])) + '</div>'
+        relh = ''.join(f'<a class="rc" href="/san-pham/{r["id"]}/" data-rel="{r["id"]}"><img src="/assets/p/{r["imgs"][0]}-s.webp" width="240" height="300" alt="" loading="lazy"><div><b>{E(r["vi"]["name"])}</b><small>{money_vi(r["price"])}</small></div></a>' for r in rel)
+        ld = {'@context': 'https://schema.org', '@graph': [
+            {'@type': 'Product', 'name': p['vi']['name'], 'alternateName': p['en']['name'], 'description': p['vi']['idea'], 'image': [SITE + '/assets/p/' + n + '.webp' for n in p['imgs']], 'brand': {'@type': 'Brand', 'name': 'BIMORA Little Cosmos'}, 'sku': 'BM-' + p['id'].upper(), 'url': url,
+             'offers': {'@type': 'Offer', 'price': p['price'], 'priceCurrency': 'VND', 'availability': 'https://schema.org/InStock', 'url': url}},
+            {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Trang chủ', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Cửa hàng', 'item': SITE + '/#cua-hang'}, {'@type': 'ListItem', 'position': 3, 'name': p['vi']['name'], 'item': url}]}]}
+        data = {'id': p['id'], 'price': p['price'], 'imgs': p['imgs'], 'url': url, 'p': {'vi': p['vi'], 'en': p['en']}, 'rel': {r['id']: {'price': r['price'], 'vi': {'name': r['vi']['name']}, 'en': {'name': r['en']['name']}} for r in rel}}
+        h = tpl
+        for k, v in {'NAME': E(p['vi']['name']), 'NAME_EN': E(p['en']['name']), 'DESC': E(p['vi']['line'] + ' ' + p['vi']['idea'])[:300], 'URL': url, 'URLENC': urllib.parse.quote(url, safe=''), 'OG': ogu,
+                     'PRICE': money_vi(p['price']), 'PRICENUM': str(p['price']), 'WAS': f'<s>{money_vi(p["was"])}</s>' if p.get('was') else '', 'IMG0': p['imgs'][0], 'THUMBS': thumbs,
+                     'WHO': who[p['char']], 'LINE': E(p['vi']['line']), 'IDEA': E(p['vi']['idea']), 'KID': E(p['vi']['kid']), 'MOM': E(p['vi']['mom']), 'AGE': E(p['vi']['age']), 'MAT': E(p['vi']['mat']),
+                     'REL': relh, 'LD': js(ld), 'DATA': js(data)}.items():
+            h = h.replace('{{' + k + '}}', v)
+        assert not re.search(r'\{\{[A-Z0-9_]+\}\}', h), p['id']
+        d = pathlib.Path(OUT) / 'san-pham' / p['id']; d.mkdir(parents=True, exist_ok=True)
+        (d / 'index.html').write_text(h, encoding='utf-8')
+
 
 if __name__ == '__main__':
     if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -166,7 +246,9 @@ if __name__ == '__main__':
     assert not re.search(r'\{\{[A-Z]+\}\}', h)
     (pathlib.Path(OUT) / 'index.html').write_text(h, encoding='utf-8')
     open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n')
-    open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + SITE + '/</loc></url></urlset>\n')
+    make_product_pages(js)
+    urls = [SITE + '/'] + [SITE + '/san-pham/' + p['id'] + '/' for p in P]
+    open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>' + u + '</loc></url>' for u in urls) + '</urlset>\n')
     chat = {'shop': {k: SHOP[k] for k in ('freeShip','shipFee','shipDays','returnDays','samplePrices','coupons','zalo','phone','email','facebook','youtube','shopee')},
             'products': [{'id': p['id'], 'character': p['char'], 'price_vnd': p['price'], 'was_vnd': p.get('was'), 'vi': p['vi'], 'en': p['en']} for p in P],
             'tales_coming_soon': [{'price_estimate_vnd': t['price'], 'vi': t['vi'], 'en': t['en']} for t in TALES],
