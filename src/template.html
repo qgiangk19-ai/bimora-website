@@ -75,7 +75,7 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
     <svg width="44" height="44" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#bz-zumi"/></svg>
     <span><b>BIMORA</b><small>LITTLE COSMOS</small></span>
   </a>
-  <nav aria-label="Menu"><a href="#cua-hang" data-t="nShop">Cửa hàng</a><a href="#zumi" data-t="nZumi">Gặp ZUMI</a><a href="#karou">Karou</a><a href="#ngoai-truyen" data-t="nTales">Ngoại truyện</a><a href="#xem-phim" data-t="nWatch">Xem phim</a><a href="#goc-cua-me" data-t="nMom">Góc của mẹ</a><a href="#hoi-dap" data-t="nFaq">Hỏi đáp</a></nav>
+  <nav aria-label="Menu"><a href="#cua-hang" data-t="nShop">Cửa hàng</a><a href="#zumi" data-t="nZumi">Gặp ZUMI</a><a href="#karou">Karou</a><a href="#ngoai-truyen" data-t="nTales">Ngoại truyện</a><a href="#xem-phim" data-t="nWatch">Xem phim</a><a href="#goc-cua-me" data-t="nMom">Góc của mẹ</a><a href="#wonderlandia">Wonderlandia</a></nav>
   <div class="acts">
     <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" aria-pressed="true">VI</button><button data-lang="en" aria-pressed="false">EN</button></div>
     <button class="ib" id="favBtn" data-ta="favs" aria-label="Sản phẩm yêu thích"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><i id="favCount"></i></button>
@@ -108,6 +108,21 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
 .bubble b{display:block;font:700 17px/1.2 'Baloo 2'}.bubble small{color:var(--soft);font-size:13px}
 .spark{position:absolute;animation:tw 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}@keyframes tw{50%{transform:scale(.6) rotate(45deg);opacity:.6}}@keyframes sway{50%{transform:rotate(1deg) translateY(-6px)}}
+.todc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px;background:var(--card);border-radius:22px;padding:10px 12px 10px 16px;box-shadow:0 2px 0 var(--line);width:fit-content;max-width:100%}
+.todt b{display:block;font-size:14px}.todt span{font-size:13px;color:var(--soft)}
+.todb{display:flex;gap:4px}.todb button{width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;transition:transform .2s}.todb button:hover{transform:scale(1.1)}.todb button[aria-pressed=true]{background:var(--ink)}
+.bedb{min-height:38px;border-radius:999px;border:0;background:#2B2340;color:#FFE08A;font-weight:600;font-size:13px;padding:0 14px}.bedb[aria-pressed=true]{background:#FFC94D;color:#2B2340}.bedb[hidden]{display:none}
+.art .b:first-child{transition:background 1.2s}
+.art .sun,.art .moon{position:absolute;border-radius:50%;opacity:0;transition:opacity 1s,left 1.4s cubic-bezier(.45,0,.3,1),top 1.4s cubic-bezier(.45,0,.3,1),background 1s,box-shadow 1s}
+.art .sun{width:13%;aspect-ratio:1;left:40%;top:30%;background:radial-gradient(circle,#FFE08A 45%,#FFC94D);box-shadow:0 0 40px #FFC94D}
+.art .moon{width:10%;aspect-ratio:1;left:64%;top:2%;background:#FFF4C9;box-shadow:inset -9px -6px 0 #E8D79A,0 0 34px rgb(255 244 201/.7)}
+.art .hst{position:absolute;left:6%;top:4%;width:86%;aspect-ratio:1;border-radius:50%;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.art .hst i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:tw 2.6s ease-in-out infinite}
+[data-tod=morn] .art .b:first-child{background:linear-gradient(165deg,#FFE9C4,#FFD5DD)!important}[data-tod=morn] .art .sun{opacity:1;left:3%;top:44%}
+[data-tod=day] .art .sun{opacity:1;left:66%;top:1%}
+[data-tod=dusk] .art .b:first-child{background:linear-gradient(180deg,#FFB98F,#EBA6CB 55%,#B9A6EA)!important}[data-tod=dusk] .art .sun{opacity:1;left:80%;top:46%;background:radial-gradient(circle,#FFB36B 45%,#F07A6A);box-shadow:0 0 50px #F07A6A}
+[data-tod=night] .art .b:first-child{background:radial-gradient(circle at 50% 35%,#40397A,#1F1A42)!important}[data-tod=night] .art .moon,[data-tod=night] .art .hst{opacity:1}
+[data-bed] .mq div{animation-duration:90s}[data-bed] .pts{opacity:.35}
 </style>
 <main id="top">
 <section class="wrap hero"><div class="pts" aria-hidden="true" id="pts"></div>
@@ -116,14 +131,16 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
     <h1 data-th="hTitle">Nuôi lớn trí tò mò của con từ <em>một câu hỏi nhỏ</em></h1>
     <p data-t="hLead">Ở Wonderlandia, mỗi câu hỏi của trẻ em sinh ra một người bạn mới. Mang ZUMI về nhà để mẹ và bé cùng hỏi, cùng chơi và cùng học song ngữ Việt – Anh.</p>
     <div class="cta">
-      <a class="btn" href="#do-tuoi" data-t="hCta1">Chọn quà theo tuổi</a>
+      <button class="btn" type="button" data-gf data-t="hCta1">Tìm quà trong 30 giây</button>
       <a class="btn ghost" href="#xem-phim"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F07A6A"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg><span data-t="hCta2">Xem tập 1 cùng con</span></a>
     </div>
+    <div class="todc"><div class="todt" id="todT"></div><div class="todb" role="group" data-ta="todPrev" aria-label="Xem Wonderlandia vào giờ khác"><button type="button" data-tv="morn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a7 7 0 0 1 14 0z" fill="#FFB020"/><path d="M2 19h20" stroke="#F07A6A" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" data-tv="day"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#FFC94D"/><g stroke="#FFB020" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g></svg></button><button type="button" data-tv="dusk"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6" fill="#F07A6A"/><path d="M2 17h20M5 21h14" stroke="#C66BC9" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" data-tv="night"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#B4A0F5"/></svg></button></div><button type="button" class="bedb" id="bedBtn" hidden>Bật giờ đi ngủ</button></div>
   </div>
   <div class="art" aria-hidden="true">
     <div class="b" style="left:6%;top:4%;width:86%;aspect-ratio:1;background:var(--lilac)"></div>
     <div class="b" style="right:0;top:0;width:26%;aspect-ratio:1;background:var(--peach)"></div>
     <div class="b" style="left:0;bottom:4%;width:18%;aspect-ratio:1;background:var(--aqua)"></div>
+    <i class="sun"></i><i class="moon"></i><span class="hst"><i style="left:14%;top:30%"></i><i style="left:30%;top:12%;animation-delay:.6s"></i><i style="left:70%;top:20%;animation-delay:1.2s"></i><i style="left:84%;top:48%;animation-delay:1.8s"></i><i style="left:20%;top:62%;animation-delay:.9s"></i><i style="left:56%;top:6%;animation-delay:2.2s"></i></span>
     <div class="orbit"></div>
     <img class="z" src="assets/zumi.webp" width="640" height="640" alt="" fetchpriority="high">
     <img class="k" src="assets/kid.webp" width="300" height="400" alt="">
@@ -142,6 +159,58 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
 </style>
 <div style="overflow:hidden;padding:10px 0"><div class="mq" aria-hidden="true"><div id="mqT"></div></div></div>
 <style>
+.wl{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--aqua) 60%,var(--bg)) 55%,var(--bg))}
+.wl-g{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:22px;align-items:stretch}
+@media (max-width:960px){.wl-g{grid-template-columns:1fr}}
+.wl-map{position:relative;border-radius:36px;overflow:hidden;background:linear-gradient(170deg,#DCD0FF,#CDEBF3 55%,#C3E7DE);box-shadow:0 2px 0 var(--line)}
+[data-tod=dusk] .wl-map{background:linear-gradient(170deg,#FFC9A8,#E9B5D6 50%,#BFB4EC)}
+[data-tod=night] .wl-map{background:linear-gradient(170deg,#2E2862,#3A3B78 55%,#2D4F6B)}
+.wl-sc{overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+.wl-map svg{display:block;width:100%;min-width:660px;height:auto}
+.rg{cursor:pointer;outline:none}
+.rg .isl{transition:transform .45s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:50% 85%}
+.rg:hover .isl,.rg:focus-visible .isl,.rg.on .isl{transform:translateY(-9px) scale(1.04)}
+.rg .lb rect{fill:#fff;transition:fill .25s}.rg .lb text{font:700 21px 'Baloo 2',sans-serif;fill:#2B2340;transition:fill .25s;pointer-events:none}
+.rg.on .lb rect{fill:#2B2340}.rg.on .lb text{fill:#fff}
+.rg:focus-visible .lb rect{stroke:#6A4BC4;stroke-width:4}
+.rg .bob{animation:bob 4s ease-in-out infinite;transform-box:fill-box}.rg:nth-child(2n) .bob{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.wl-path{stroke-dasharray:3 15;stroke-linecap:round;animation:dash 40s linear infinite}@keyframes dash{to{stroke-dashoffset:-540}}
+.wl-tw{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#wlMe{pointer-events:none}
+.wl-hint{position:absolute;left:16px;bottom:14px;background:rgb(255 255 255/.85);color:#2B2340;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;pointer-events:none}
+.wl-card{background:var(--card);border-radius:30px;padding:24px 24px 20px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;gap:12px;min-height:100%}
+.wl-card .no{font-size:13px;font-weight:600;color:var(--pri)}
+.wl-card h3{font-size:30px}
+.wl-q{border-radius:20px;padding:14px 16px;font:700 19px/1.25 'Baloo 2';color:#2B2340}
+.wl-q small{display:block;font:500 14px/1.4 'Be Vietnam Pro';opacity:.75;margin-top:2px}
+.wl-card p{margin:0;color:var(--soft)}
+.wl-cta{display:flex;flex-wrap:wrap;gap:8px}.wl-cta .btn{min-height:44px;padding:0 18px;font-size:15px}
+.wl-pros{display:grid;gap:8px;margin-top:2px}.wl-pros h4{margin:4px 0 0;font-size:14px}
+.wl-pro{display:flex;gap:10px;align-items:center;text-align:left;background:var(--bg);border:0;border-radius:16px;padding:8px 10px;color:var(--ink);font-size:14px;font-weight:600}
+.wl-pro img{width:44px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;flex:none}.wl-pro small{display:block;font-weight:500;color:var(--soft)}
+.wl-in{animation:wlIn .45s cubic-bezier(.2,.8,.2,1)}@keyframes wlIn{from{opacity:0;transform:translateY(10px)}}
+.wl-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
+.wl-chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px;color:var(--ink)}
+.wl-chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (min-width:961px){.wl-chips{display:none}}
+</style>
+<section class="wl" id="wonderlandia"><div class="wrap sec rv">
+  <div class="c">
+    <div class="eb" data-t="wlEb">Bản đồ thế giới · World map</div>
+    <h2 data-t="wlTitle">Khám phá Wonderlandia</h2>
+    <p class="lead" data-t="wlLead">Mỗi vùng đất sinh ra từ một câu hỏi của trẻ em. Chạm vào một vùng để xem ai sống ở đó, chơi gì và có quà gì nhé!</p>
+  </div>
+  <div class="wl-g">
+    <div>
+      <div class="wl-map"><div class="wl-sc"><svg id="wlSvg" viewBox="0 0 1000 690" role="group" data-ta="wlMapA" aria-label="Bản đồ Wonderlandia"></svg></div><span class="wl-hint" data-t="wlHint">Chạm vào một vùng đất</span></div>
+      <div class="wl-chips" id="wlChips" role="group" data-ta="wlMapA" aria-label="Bản đồ Wonderlandia"></div>
+    </div>
+    <div class="wl-card" id="wlCard" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
 .sec{padding-block:64px}.c{text-align:center}
 .sec h2{font-size:clamp(32px,4vw,44px);letter-spacing:-1px}
 .eb{font-weight:600;font-size:14px;color:var(--pri);margin-bottom:8px}
@@ -155,6 +224,7 @@ nav{display:flex;gap:22px;font-weight:500;font-size:15px}nav a{text-decoration:n
 <section class="wrap sec rv" id="do-tuoi" style="padding-bottom:24px">
   <h2 class="c" data-t="aTitle">Bé nhà mình bao nhiêu tuổi?</h2>
   <p class="lead c" data-t="aLead">Chọn độ tuổi để xem những món hợp với con nhất.</p>
+  <p class="c" style="margin:-16px 0 22px"><button class="btn ghost" type="button" data-gf data-t="agGf">Chưa biết chọn gì? Tìm quà trong 30 giây</button></p>
   <div class="ages" id="ages"></div>
 </section>
 
@@ -282,6 +352,86 @@ img.fi{opacity:0;transition:opacity .5s}img.fi.ok{opacity:1}.pic .b.fi.ok{opacit
       <span class="sbub" id="sbub" aria-hidden="true"></span>
       <span class="sname" id="sname" aria-hidden="true">ZUMI</span>
     </div>
+  </div>
+</section>
+
+<style>
+.pm{display:flex;flex-wrap:wrap-reverse;gap:36px;align-items:center}
+.pm-t{flex:1 1 360px}
+.pm-cv{flex:1.25 1 440px;position:relative;border-radius:34px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 20px 50px rgb(43 35 64/.10);background:#FFFBF5;touch-action:none}
+.pm-cv canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;cursor:crosshair}
+.pm-tip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgb(43 35 64/.78);color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.pm-tip.off{opacity:0}
+.pm-b{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 14px}
+.pm-b .btn{min-height:46px}
+#pmMic[aria-pressed=true]{background:var(--coral);color:#fff}
+#pmMic[aria-pressed=true] .dot{animation:rec 1s ease-in-out infinite}@keyframes rec{50%{opacity:.25}}
+.pm-b .dot{width:10px;height:10px;border-radius:50%;background:currentColor}
+.pm-lg{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13px;font-weight:600;color:var(--soft)}
+.pm-lg i{height:12px;border-radius:99px;background:linear-gradient(90deg,hsl(10 85% 62%),hsl(45 90% 58%),hsl(110 55% 55%),hsl(180 60% 50%),hsl(225 75% 62%),hsl(270 65% 64%))}
+.pm-lv{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 4px}.pm-lv i{display:block;height:100%;width:0;background:var(--pri);border-radius:99px;transition:width .08s}
+.pm-ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--cream);border-radius:20px;padding:12px 14px;margin-top:14px}
+.pm-ch b{font:700 17px/1.2 'Baloo 2'}.pm-ch small{display:block;color:var(--soft);font-size:13px}
+.pm-ch>div{flex:1 1 180px}
+.pm-ch button{border:0;background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;font-size:14px;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.pm-pr{font-size:13px;color:var(--soft);margin-top:12px;display:flex;gap:8px;align-items:flex-start}
+.nb{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.nb-t{flex:1 1 400px}
+.nb-f{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px}
+.nb-f input{flex:1 1 200px;min-height:52px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:0 22px;font-size:18px;font-weight:600}
+.nb-f input:focus{border-color:var(--pri);outline:none}
+.nb-l{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;align-items:flex-end}
+.nb-l span{display:grid;place-items:center;width:44px;height:52px;border-radius:16px;color:#fff;font:800 22px/1 'Baloo 2';position:relative;transition:transform .2s}
+.nb-l span small{position:absolute;bottom:-17px;font:600 10px 'Be Vietnam Pro';color:var(--soft);white-space:nowrap}
+.nb-l span.sp{width:14px;background:none}
+.nb-l span.on{transform:translateY(-10px) scale(1.12)}
+.nb-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.nb-p{margin-top:20px;background:var(--lilac);border-radius:24px;padding:16px 18px}
+.nb-p b{font:700 18px/1.2 'Baloo 2'}.nb-p p{margin:4px 0 10px;font-size:14px;color:var(--soft)}
+.nb-p form{display:flex;gap:8px;flex-wrap:wrap}.nb-p input{flex:1 1 180px;min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 18px}
+.nb-p .btn{min-height:46px}
+.nb-e{font-size:13px;margin-top:8px;min-height:1em;color:var(--rust)}
+.nb-pv{flex:0 1 330px;margin:auto;position:relative}
+.phone{width:min(300px,78vw);margin:auto;aspect-ratio:9/16;border-radius:42px;padding:10px;background:#2B2340;box-shadow:0 30px 60px rgb(43 35 64/.25);position:relative;overflow:hidden}
+.phone canvas{display:block;width:100%;height:100%;border-radius:33px}
+.phone::before{content:'';position:absolute;top:18px;left:50%;width:70px;height:18px;border-radius:99px;background:#2B2340;transform:translateX(-50%);z-index:2}
+.nb-z{position:absolute;right:-18px;bottom:40px;width:110px;filter:drop-shadow(0 10px 14px rgb(43 35 64/.25));animation:float 4s ease-in-out infinite}
+.nb-ring{position:absolute;border-radius:50%;border:4px solid;pointer-events:none;width:40px;height:40px;margin:-20px 0 0 -20px;animation:nbr .9s ease-out forwards}@keyframes nbr{from{transform:scale(.3);opacity:1}to{transform:scale(2.6);opacity:0}}
+</style>
+<section class="wrap sec rv" id="phong-mau">
+  <div class="pm">
+    <div class="pm-cv" id="pmCv"><canvas role="img" id="pmC" width="1200" height="900" data-ta="pmCvA" aria-label="Khung tranh âm thanh"></canvas><span class="pm-tip" id="pmTip" data-t="pmTip">Kéo ngón tay trên khung để vẽ bằng âm thanh</span></div>
+    <div class="pm-t">
+      <div class="eb" data-t="pmEb">Phòng màu của bé · Sound Studio</div>
+      <h2 data-t="pmTitle">Phòng màu của bé</h2>
+      <p class="lead" style="margin-bottom:0" data-t="pmLead">Bé hát, nói hay vỗ tay, ZUMI sẽ vẽ âm thanh thành một bức tranh. Tiếng trầm ra màu ấm, tiếng cao ra màu mát. Máy không có micro thì bé kéo ngón tay trên khung tranh cũng được.</p>
+      <div class="pm-b">
+        <button class="btn" id="pmMic" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="pmMicT">Bật micro để vẽ</span></button>
+        <button class="btn ghost" id="pmClr" data-t="pmClr">Vẽ lại</button>
+        <button class="btn ghost" id="pmSave" data-t="pmSave">Tải tranh về</button>
+      </div>
+      <div class="pm-lg"><span data-t="pmLow">Trầm</span><i></i><span data-t="pmHigh">Cao</span></div>
+      <div class="pm-lv" aria-hidden="true"><i id="pmLv"></i></div>
+      <div class="pm-ch"><div><small data-t="pmChL">Thử thách nghe từng âm một</small><b id="pmChT"></b></div><button id="pmChB" data-t="pmChB">Thử thách khác</button></div>
+      <div class="pm-pr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-t="pmPriv">Âm thanh chỉ được xử lý ngay trên máy, không ghi âm và không gửi đi đâu.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec rv" id="ten-be" style="padding-top:16px">
+  <div class="nb">
+    <div class="nb-t">
+      <div class="eb" data-t="nbEb">Bài hát tên bé · Name Song</div>
+      <h2 data-t="nbTitle">Tên của con là một bài hát</h2>
+      <p class="lead" style="margin-bottom:0" data-t="nbLead">Mỗi chữ cái là một nốt nhạc và một màu. Dấu sắc làm nốt vút lên, dấu huyền làm nốt trầm xuống. Gõ tên bé để nghe ZUMI hát và nhận họa tiết của riêng con.</p>
+      <form class="nb-f" id="nbF"><label class="sr" for="nbI" data-t="nbIL">Tên của bé</label><input id="nbI" maxlength="18" autocomplete="off" data-tp="nbIP" placeholder="Tên của bé, ví dụ: Bông"><button class="btn" data-t="nbPlay">Nghe bài hát</button></form>
+      <div class="nb-l" id="nbL" aria-hidden="true"></div>
+      <div class="nb-a"><button class="btn ghost" id="nbSave" data-t="nbSave">Tải hình nền</button><button class="btn ghost" id="nbShare" data-t="nbShare">Sao chép link bài hát</button></div>
+      <div class="nb-p"><b data-t="nbPT">Sắp có: in họa tiết tên bé lên quà</b><p data-t="nbPL">Gối, túi và sổ in đúng họa tiết bài hát của con. Mẹ để lại số điện thoại hoặc email, BIMORA sẽ báo khi mở đặt hàng.</p>
+        <form id="nbN"><label class="sr" for="nbNI" data-t="nbNL">Số điện thoại hoặc email</label><input id="nbNI" autocomplete="email" data-tp="nbNP" placeholder="Số điện thoại hoặc email"><button class="btn" data-t="nbNB">Báo cho tôi</button></form>
+        <div class="nb-e" id="nbE" role="status"></div></div>
+    </div>
+    <div class="nb-pv"><div class="phone" id="nbPh"><canvas role="img" id="nbC" width="1080" height="1920" data-ta="nbCA" aria-label="Hình nền bài hát tên bé"></canvas></div><img class="nb-z" id="nbZ" src="assets/c/zumi.webp" width="560" height="488" alt="" loading="lazy"></div>
   </div>
 </section>
 
@@ -610,6 +760,36 @@ body:has(.mbar.on) #toTop{bottom:84px}
 <div class="ov" id="coOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="coH" style="width:min(640px,calc(100% - 24px))" id="co"></div></div>
 <div class="ov" id="stOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="stH" id="st"></div></div>
 <style>
+.gf{max-width:620px}
+.gf-in{padding:26px 26px 24px}
+.gf-pg{display:flex;gap:6px;margin:0 52px 18px 0}.gf-pg i{flex:1;height:6px;border-radius:99px;background:var(--line);transition:background .3s}.gf-pg i.on{background:var(--pri)}
+.gf-in h3{font-size:28px;margin-bottom:4px}
+.gf-in>p{color:var(--soft);margin:0 0 16px}
+.gf-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.gf-o button{min-height:84px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:2px;justify-content:center;transition:transform .2s,border-color .2s}
+.gf-o button:hover{transform:translateY(-2px);border-color:var(--pri)}
+.gf-o b{font:800 19px/1.1 'Baloo 2'}.gf-o small{color:var(--soft);font-size:13px}
+.gf-back{margin-top:14px;border:0;background:none;color:var(--soft);font-weight:600;min-height:40px;padding:0}
+.gf-z{display:flex;gap:12px;align-items:center;margin-bottom:14px}.gf-z img{width:62px;flex:none}.gf-z b{font:800 22px/1.15 'Baloo 2'}
+.gf-top{display:flex;gap:16px;background:var(--lilac);border-radius:24px;padding:14px;align-items:center;flex-wrap:wrap}
+.gf-top img{width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;flex:none}
+.gf-top>div{flex:1 1 220px}.gf-top h4{margin:0;font:800 22px/1.1 'Baloo 2'}.gf-top .pr{font-weight:700;margin:4px 0}
+.gf-why{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.gf-why span{font-size:12px;font-weight:600;background:var(--card);border-radius:999px;padding:4px 10px}
+.gf-top .btn,.gf-alt .btn{min-height:42px;padding:0 16px;font-size:14px}
+.gf-alts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}@media (max-width:520px){.gf-alts{grid-template-columns:1fr}}
+.gf-alt{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:20px;padding:10px}
+.gf-alt img{width:58px;aspect-ratio:4/5;object-fit:cover;border-radius:12px;flex:none}.gf-alt div{flex:1;font-size:14px;font-weight:600}.gf-alt small{display:block;color:var(--soft);font-weight:500}
+.gf-end{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.bedc{position:fixed;left:16px;bottom:16px;z-index:45;width:min(340px,calc(100% - 32px));background:#241E44;color:#F4EEFF;border-radius:26px;padding:16px 16px 14px;box-shadow:0 20px 50px rgb(0 0 0/.35);display:flex;gap:12px;align-items:flex-start;animation:wlIn .5s cubic-bezier(.2,.8,.2,1)}
+.bedc[hidden]{display:none}
+.bedc img{width:58px;flex:none;animation:yawnz 4s ease-in-out infinite;transform-origin:50% 90%}@keyframes yawnz{40%{transform:scale(1.05,.92)}60%{transform:scale(.97,1.05)}}
+.bedc b{font:700 18px/1.2 'Baloo 2';display:block}.bedc p{margin:4px 0 10px;font-size:14px;color:#CFC6E2}
+.bedc .btn{min-height:40px;padding:0 16px;font-size:14px;background:#FFC94D;color:#2B2340}.bedc .lk{border:0;background:none;color:#CFC6E2;font-weight:600;font-size:14px;min-height:40px;margin-left:6px}
+@media (max-width:760px){.bedc{bottom:84px}}
+</style>
+<div class="ov" id="gfOv"><div class="modal gf" role="dialog" aria-modal="true" aria-labelledby="gfH" id="gf"></div></div>
+<div class="bedc" id="bedCard" hidden role="dialog" aria-labelledby="bedH"><img src="assets/c/zumi-s.webp" width="96" height="84" alt=""><div><b id="bedH" data-t="bedH">Đến giờ đi ngủ rồi</b><p data-t="bedP">Wonderlandia đã lên đèn. Bé nghe truyện “Đêm ngắm sao” cùng ZUMI rồi ngủ ngon nhé!</p><button class="btn" data-tale="stars" data-t="bedRead">Đọc truyện</button><button class="lk" id="bedX" data-t="bedLater">Để sau</button></div></div>
+<style>
 #chatBtn{position:fixed;left:18px;bottom:18px;z-index:32;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 8px;border-radius:999px;border:0;background:var(--pri);color:var(--on-pri);font-weight:700;box-shadow:0 12px 30px rgb(106 75 196/.4);animation:bob 3s ease-in-out infinite}
 
 @keyframes bob{50%{transform:translateY(-4px)}}
@@ -643,6 +823,7 @@ body:has(.mbar.on) #chatBtn{bottom:84px}
 {
 const D = {{DATA}};
 const {SHOP, P, EN, AGES, TIPS, FAQ, BORN} = D;
+let VOL = 1;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -683,7 +864,7 @@ function applyLang() {
   if (SHOP.email) links.push('<li>' + esc(SHOP.email) + '</li>');
   [['facebook', 'Facebook'], ['youtube', 'YouTube'], ['shopee', 'Shopee']].forEach(([k, n]) => { if (/^https:\/\//.test(SHOP[k])) links.push('<li><a href="' + esc(SHOP[k]) + '">' + n + '</a></li>'); });
   $('#contact').innerHTML = links.length ? links.join('') : '<li>' + L('Thông tin liên hệ sẽ sớm được cập nhật', 'Contact details coming soon') + '</li>';
-  renderAges(); renderGrid(); renderCart(); renderFavCount(); renderFigs(); renderTales(); renderPads(); renderMarquee(); if ($('#chS').children.length) chatSuggest();
+  renderAges(); renderGrid(); renderCart(); renderFavCount(); renderFigs(); renderTales(); renderPads(); renderMarquee(); renderFeat(); if ($('#chS').children.length) chatSuggest();
 }
 
 function renderAges() {
@@ -760,7 +941,7 @@ function fly(from) {
   an.onfinish = () => { d.remove(); to.classList.remove('bump'); void to.offsetWidth; to.classList.add('bump'); };
 }
 function addItem(id, n = 1, src) { cart[id] = Math.min(99, (cart[id] || 0) + n); save(); fly(src); renderCart(); renderGrid(); toast(L('Đã thêm “', 'Added “') + F(byId(id), 'name') + L('” vào giỏ', '” to your cart')); }
-function open(id) { if (!document.querySelector('.ov.on')) lastFocus = document.activeElement; ['#cartOv', '#pdOv', '#coOv', '#stOv'].forEach((s) => $(s).classList.toggle('on', s === id)); document.body.style.overflow = 'hidden'; const f = $(id).querySelector('h3[tabindex], .x, input, button'); if (f) f.focus(); }
+function open(id) { if (!document.querySelector('.ov.on')) lastFocus = document.activeElement; ['#cartOv', '#pdOv', '#coOv', '#stOv', '#gfOv'].forEach((s) => $(s).classList.toggle('on', s === id)); document.body.style.overflow = 'hidden'; const f = $(id).querySelector('h3[tabindex], .x, input, button'); if (f) f.focus(); }
 function closeAll() { document.querySelectorAll('.ov').forEach((o) => o.classList.remove('on')); document.body.style.overflow = ''; if (location.hash.startsWith('#sp-')) history.replaceState(null, '', location.pathname + location.search); if (lastFocus && lastFocus.focus) lastFocus.focus(); lastFocus = null; }
 function showProduct(id) {
   const p = byId(id); if (!p) return;
@@ -945,7 +1126,7 @@ let AC = null;
 function ac() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); } if (AC.state === 'suspended') AC.resume(); return AC; }
 function noiseBuf(a, sec) { const b = a.createBuffer(1, a.sampleRate * sec, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
 function playSound(id) {
-  const a = ac(); if (!a) return; const t = a.currentTime, out = a.createGain(); out.gain.value = .5; out.connect(a.destination);
+  const a = ac(); if (!a) return; const t = a.currentTime, out = a.createGain(); out.gain.value = .5 * VOL; out.connect(a.destination);
   if (id === 'bell') { [880, 1320, 1760, 2640].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.4 / (i + 1), t); g.gain.exponentialRampToValueAtTime(.001, t + 1.6); o.connect(g).connect(out); o.start(t); o.stop(t + 1.7); }); }
   if (id === 'wind') { const s = a.createBufferSource(); s.buffer = noiseBuf(a, 2); const f = a.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 2; f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(1200, t + 1); f.frequency.linearRampToValueAtTime(400, t + 2); const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .6); g.gain.linearRampToValueAtTime(0, t + 2); s.connect(f).connect(g).connect(out); s.start(t); }
   if (id === 'rain') { for (let i = 0; i < 26; i++) { const s = a.createBufferSource(); s.buffer = noiseBuf(a, .05); const f = a.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2000 + Math.random() * 3000; const g = a.createGain(), st = t + Math.random() * 1.4; g.gain.setValueAtTime(.5, st); g.gain.exponentialRampToValueAtTime(.001, st + .05); s.connect(f).connect(g).connect(out); s.start(st); } }
@@ -1120,7 +1301,325 @@ async function chatSend(text) {
 }
 function openChat() { const c = $('#chat'); c.classList.add('on'); if (!chatLog.length) { botSay(L('Chào mẹ và bé! Mình là ZUMI.', 'Hi there! I am ZUMI.') + '\n' + L('Mình có thể gợi ý quà theo tuổi, báo giá, phí giao hàng, đổi trả hay kể về Karou và các ngoại truyện. Mẹ cần gì nào?', 'I can suggest gifts by age, share prices, delivery and returns, or tell you about Karou and the tales. What do you need?')); chatSuggest(); } chatNote(); setTimeout(() => $('#chI').focus(), 50); }
 $('#chF').onsubmit = (e) => { e.preventDefault(); chatSend($('#chI').value); };
-function route() { const h = location.hash; if (h.startsWith('#sp-') && byId(h.slice(4))) showProduct(h.slice(4)); }
+/* ================= Đợt 1: Wonderlandia theo giờ, bản đồ, phòng màu, bài hát tên bé, tìm quà ================= */
+const TODS = { morn: ['Buổi sáng', 'Morning'], day: ['Buổi trưa', 'Midday'], dusk: ['Hoàng hôn', 'Sunset'], night: ['Ban đêm', 'Night'] };
+const todOf = (h) => (h >= 5 && h < 11 ? 'morn' : h < 16 && h >= 11 ? 'day' : h < 20 && h >= 16 ? 'dusk' : 'night');
+let todForced = null; { const m = /[?&]tod=(morn|day|dusk|night)/.exec(location.search); if (m) todForced = m[1]; }
+let bed = false, themeBefore = null, bedSeen = false;
+const QS0 = QS.slice();
+const BEDQ = [['What if the moon sang lullabies?', 'Nếu mặt trăng biết hát ru thì sao?'], ['What if dreams had colors?', 'Nếu giấc mơ có màu sắc thì sao?'], ['What if the stars said good night?', 'Nếu ngôi sao biết chúc ngủ ngon thì sao?']];
+const curTod = () => todForced || todOf(new Date().getHours());
+function renderTod() {
+  const k = curTod(), d = new Date(), hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  document.documentElement.dataset.tod = k;
+  const msg = { morn: L('ZUMI vừa thức dậy, chào buổi sáng!', 'ZUMI just woke up. Good morning!'), day: L('ZUMI đang đi săn âm thanh', 'ZUMI is out hunting for sounds'), dusk: L('Bầu trời Wonderlandia đang chuyển màu cam', 'The Wonderlandia sky is turning orange'), night: bed ? L('Suỵt… Wonderlandia đang ngủ', 'Shh… Wonderlandia is sleeping') : L('ZUMI bắt đầu buồn ngủ rồi', 'ZUMI is getting sleepy') }[k];
+  $('#todT').innerHTML = '<b>' + (todForced ? L('Đang xem Wonderlandia lúc ', 'Previewing Wonderlandia at ') + esc(L(...TODS[k])).toLowerCase() : L('Wonderlandia lúc ', 'Wonderlandia at ') + hh + ' · ' + esc(L(...TODS[k]))) + '</b><span>' + esc(msg) + '</span>';
+  document.querySelectorAll('[data-tv]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.tv === k); b.setAttribute('aria-label', L('Xem lúc ', 'Show ') + L(...TODS[b.dataset.tv]).toLowerCase()); b.title = L(...TODS[b.dataset.tv]); });
+  const bb = $('#bedBtn'); bb.hidden = k !== 'night'; bb.textContent = bed ? L('Tắt giờ đi ngủ', 'Turn off bedtime') : L('Bật giờ đi ngủ', 'Bedtime mode'); bb.setAttribute('aria-pressed', bed);
+  if (k !== 'night' && bed) setBed(false);
+}
+function yawn() {
+  const z = $('.art .z'); an(z, [{ transform: 'scale(1)' }, { transform: 'scale(1.07,.88)', offset: .35 }, { transform: 'scale(.96,1.07)', offset: .65 }, { transform: 'scale(1)' }], { duration: 1600, easing: 'ease-in-out', fill: 'none' });
+  $('#bqEn').textContent = 'Yaaawn… good night!'; $('#bqVi').textContent = 'Oáp… chúc bé ngủ ngon!';
+}
+function setBed(on) {
+  if (bed === on) return; bed = on; const r = document.documentElement;
+  if (on) { themeBefore = r.getAttribute('data-theme'); r.setAttribute('data-theme', 'dark'); r.dataset.bed = '1'; VOL = .35; QS.splice(0, QS.length, ...BEDQ); yawn(); }
+  else { if (themeBefore) r.setAttribute('data-theme', themeBefore); else r.removeAttribute('data-theme'); delete r.dataset.bed; VOL = 1; QS.splice(0, QS.length, ...QS0); }
+  $('#bedCard').hidden = !on || bedSeen; if (on) bedSeen = true;
+  renderTod();
+}
+setInterval(() => { if (!todForced) renderTod(); }, 60000);
+
+/* ---------- Bản đồ Wonderlandia ---------- */
+const STAR = (x, y, r, c, cls) => '<path class="' + (cls || '') + '" d="M' + x + ' ' + (y - r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x - r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y - r) + 'Z" fill="' + c + '"/>';
+const IMG = (h, x, y, w, ht, cls) => '<image class="' + (cls || '') + '" href="assets/c/' + h + '.webp" x="' + x + '" y="' + y + '" width="' + w + '" height="' + ht + '"/>';
+const NOTE = (x, y, c, s) => '<text x="' + x + '" y="' + y + '" font-size="' + (s || 30) + '" fill="' + c + '" font-weight="700">♪</text>';
+const WL = [
+  { id: 'sound', x: 245, y: 372, w: 250, top: '#CDB8F5', side: '#9C83D8', vi: ['Đồi Âm Thanh', 'Nhà của ZUMI. Ở đây mỗi tiếng chuông, tiếng mưa hay lời hát đều hoá thành một màu.'], en: ['Sound Hill', 'ZUMI’s home, where every bell, raindrop and song turns into a color.'], q: ['Nếu âm thanh có màu sắc thì sao?', 'What if sounds had colors?'], bg: 'var(--lilac)', pros: ['lamp', 'music', 'cards'], cta: [['#am-thanh', 'Chạm để nghe màu', 'Tap to hear colors'], ['#phong-mau', 'Phòng màu của bé', 'Sound Studio']],
+    deco: (x, y) => '<g class="bob"><ellipse cx="' + x + '" cy="' + (y - 70) + '" rx="100" ry="30" fill="none" stroke="#F07A6A" stroke-width="5" opacity=".75" transform="rotate(-14 ' + x + ' ' + (y - 70) + ')"/><ellipse cx="' + x + '" cy="' + (y - 72) + '" rx="92" ry="26" fill="none" stroke="#4CC3B5" stroke-width="5" opacity=".75" transform="rotate(18 ' + x + ' ' + (y - 72) + ')"/>' + IMG('zumi', x - 78, y - 150, 156, 136) + '</g>' + NOTE(x - 112, y - 108, '#F07A6A') + NOTE(x + 92, y - 128, '#6A4BC4', 34) + NOTE(x + 102, y - 40, '#FFB020', 26) },
+  { id: 'karou', x: 620, y: 300, w: 240, top: '#BFE3A8', side: '#86BF73', vi: ['Làng Karou', 'Nơi Karou sống, đi học, đá bóng và nhặt nhạnh âm thanh cho ZUMI. 16 khoảnh khắc của Karou đang trốn trong các hộp mù.'], en: ['Karou Village', 'Where Karou lives, goes to school, plays ball and collects sounds for ZUMI. Sixteen Karou moments are hiding in the blind boxes.'], q: ['Nếu một ngày bình thường cũng là một chuyến phiêu lưu?', 'What if an ordinary day were an adventure?'], bg: 'var(--aqua)', pros: ['kbox', 'kplush', 'bag'], cta: [['#karou', 'Gặp Karou', 'Meet Karou']],
+    deco: (x, y) => '<rect x="' + (x - 100) + '" y="' + (y - 52) + '" width="46" height="40" rx="6" fill="#FFF1DC"/><path d="M' + (x - 108) + ' ' + (y - 50) + 'L' + (x - 77) + ' ' + (y - 80) + 'L' + (x - 46) + ' ' + (y - 50) + 'Z" fill="#F07A6A"/><rect x="' + (x - 84) + '" y="' + (y - 34) + '" width="14" height="22" rx="4" fill="#C98B5A"/><rect x="' + (x + 58) + '" y="' + (y - 44) + '" width="8" height="30" fill="#9A6B45"/><circle cx="' + (x + 62) + '" cy="' + (y - 58) + '" r="22" fill="#6DB36A"/><circle cx="' + (x + 84) + '" cy="' + (y - 34) + '" r="12" fill="#6DB36A"/>' + IMG('k08', x - 40, y - 140, 80, 140, 'bob') },
+  { id: 'tales', x: 470, y: 120, w: 230, top: '#FFFFFF', side: '#DCD3FF', vi: ['Bầu Trời Ngoại Truyện', 'Những chuyện bên lề: Karou bay qua mây, mở cánh cửa bí mật, nghe mưa và ngắm sao cùng ZUMI.'], en: ['Tales Sky', 'Side stories: Karou flies through the clouds, opens a secret door, listens to the rain and watches the stars with ZUMI.'], q: ['Nếu bé được bay lên trời cùng ZUMI thì sao?', 'What if you could fly into the sky with ZUMI?'], bg: 'var(--cream)', pros: [], cta: [['#ngoai-truyen', 'Đọc ngoại truyện', 'Read the tales']],
+    deco: (x, y) => '<circle cx="' + (x - 70) + '" cy="' + (y - 8) + '" r="30" fill="#fff"/><circle cx="' + (x + 74) + '" cy="' + (y - 6) + '" r="26" fill="#fff"/>' + STAR(x - 100, y - 70, 12, '#FFC94D', 'wl-tw') + STAR(x + 98, y - 86, 9, '#FFC94D', 'wl-tw') + STAR(x + 60, y - 40, 7, '#F07A6A', 'wl-tw') + '<g class="bob">' + IMG('k12', x - 50, y - 120, 100, 138) + IMG('zumi-s', x + 30, y - 128, 52, 46) + '</g>' },
+  { id: 'name', x: 860, y: 140, w: 200, top: '#FFD6C9', side: '#E9A48F', vi: ['Đồng Cỏ Tên Gọi', 'Mỗi chữ cái trong tên bé là một nốt nhạc và một màu. Gõ tên để nghe bài hát của riêng con.'], en: ['Name Meadow', 'Every letter in your child’s name is a note and a color. Type a name to hear its very own song.'], q: ['Nếu tên của con là một bài hát thì sao?', 'What if your name were a song?'], bg: 'var(--peach)', pros: ['journal'], cta: [['#ten-be', 'Nghe bài hát tên bé', 'Hear the name song']],
+    deco: (x, y) => ['#F07A6A', '#FFC94D', '#4CC3B5', '#6A7BE0', '#C66BC9'].map((c, i) => { const fx = x - 64 + i * 32, h = 24 + (i % 2) * 16; return '<path d="M' + fx + ' ' + (y - 4) + 'V' + (y - h) + '" stroke="#7DB36A" stroke-width="4"/><circle cx="' + fx + '" cy="' + (y - h - 8) + '" r="11" fill="' + c + '"/><circle cx="' + fx + '" cy="' + (y - h - 8) + '" r="4" fill="#FFF6D6"/>'; }).join('') + '<g class="bob"><text x="' + (x - 54) + '" y="' + (y - 86) + '" font-size="34" font-weight="800" fill="#F07A6A" font-family="Baloo 2">A</text><text x="' + (x - 14) + '" y="' + (y - 100) + '" font-size="34" font-weight="800" fill="#4CC3B5" font-family="Baloo 2">B</text><text x="' + (x + 26) + '" y="' + (y - 84) + '" font-size="34" font-weight="800" fill="#6A7BE0" font-family="Baloo 2">C</text></g>' + NOTE(x + 66, y - 104, '#C66BC9', 28) },
+  { id: 'market', x: 440, y: 525, w: 210, top: '#FFE2A3', side: '#E3B65C', vi: ['Chợ Quà Tò Mò', 'Trả lời ba câu hỏi nhỏ, ZUMI sẽ chọn món quà hợp với bé nhất.'], en: ['Curious Market', 'Answer three little questions and ZUMI will pick the best gift for your child.'], q: ['Nếu món quà biết đoán ý bé thì sao?', 'What if a gift could guess what you love?'], bg: 'var(--cream)', pros: ['gift', 'kexplore'], cta: [['gf', 'Tìm quà trong 30 giây', 'Find a gift in 30 seconds'], ['#cua-hang', 'Vào cửa hàng', 'Visit the shop']],
+    deco: (x, y) => '<rect x="' + (x - 70) + '" y="' + (y - 66) + '" width="100" height="56" rx="6" fill="#FFF8EE"/>' + [0, 1, 2, 3, 4].map((i) => '<path d="M' + (x - 80 + i * 24) + ' ' + (y - 90) + 'h24v18a12 12 0 0 1-24 0z" fill="' + (i % 2 ? '#fff' : '#F07A6A') + '"/>').join('') + '<rect x="' + (x - 76) + '" y="' + (y - 96) + '" width="112" height="8" rx="4" fill="#C2564A"/><g class="bob"><rect x="' + (x + 44) + '" y="' + (y - 48) + '" width="38" height="34" rx="5" fill="#8E6BD8"/><rect x="' + (x + 60) + '" y="' + (y - 48) + '" width="6" height="34" fill="#FFC94D"/><rect x="' + (x + 44) + '" y="' + (y - 34) + '" width="38" height="6" fill="#FFC94D"/></g><rect x="' + (x - 54) + '" y="' + (y - 44) + '" width="26" height="24" rx="4" fill="#4CC3B5"/><rect x="' + (x - 20) + '" y="' + (y - 50) + '" width="30" height="30" rx="4" fill="#FFC94D"/>' },
+  { id: 'cinema', x: 830, y: 480, w: 210, top: '#C9D6FF', side: '#8E9FE0', vi: ['Rạp Chiếu Sao', 'Nơi chiếu tập 1 của WONDERBITS: chuyện ZUMI ra đời từ một câu hỏi nhỏ.'], en: ['Star Cinema', 'Where WONDERBITS episode 1 plays: how ZUMI was born from one little question.'], q: ['Nếu cả nhà cùng xem một câu hỏi lớn lên?', 'What if the whole family watched a question grow?'], bg: 'var(--lilac)', pros: [], cta: [['#xem-phim', 'Xem tập 1', 'Watch episode 1']],
+    deco: (x, y) => '<rect x="' + (x - 80) + '" y="' + (y - 112) + '" width="120" height="78" rx="10" fill="#2B2340"/>' + [0, 1, 2, 3, 4, 5].map((i) => '<circle class="wl-tw" cx="' + (x - 70 + i * 20) + '" cy="' + (y - 120) + '" r="4" fill="#FFC94D" style="animation-delay:' + i * .3 + 's"/>').join('') + '<circle cx="' + (x - 20) + '" cy="' + (y - 73) + '" r="20" fill="#F07A6A"/><path d="M' + (x - 27) + ' ' + (y - 84) + 'l18 11-18 11z" fill="#fff"/><rect x="' + (x - 30) + '" y="' + (y - 34) + '" width="20" height="26" fill="#5A4E80"/>' + IMG('k07', x + 40, y - 98, 64, 98, 'bob') },
+  { id: 'fog', lock: true, x: 115, y: 120, w: 180, top: '#D8D3E6', side: '#ABA4C2', vi: ['Vùng Sương Mù', 'Vùng đất này sẽ mở khi tập 2 ra mắt. Câu hỏi của bé có thể trở thành Wonderbit tiếp theo đấy!'], en: ['Misty Land', 'This land opens when episode 2 comes out. Your child’s question could become the next Wonderbit!'], q: ['Câu hỏi tiếp theo là gì nhỉ?', 'What will the next question be?'], bg: 'var(--line)', pros: [], cta: [['#cau-hoi', 'Gửi câu hỏi của bé', 'Send your child’s question']],
+    deco: (x, y) => IMG('k16', x - 38, y - 106, 76, 92, '') .replace('<image', '<image style="filter:brightness(0) opacity(.35)"') + '<g class="bob" opacity=".92"><circle cx="' + (x - 56) + '" cy="' + (y - 40) + '" r="30" fill="#fff"/><circle cx="' + (x - 18) + '" cy="' + (y - 54) + '" r="34" fill="#fff"/><circle cx="' + (x + 30) + '" cy="' + (y - 44) + '" r="30" fill="#fff"/><circle cx="' + (x + 64) + '" cy="' + (y - 30) + '" r="22" fill="#fff"/></g><text x="' + x + '" y="' + (y - 34) + '" text-anchor="middle" font-size="48" font-weight="800" fill="#8E86A8" font-family="Baloo 2">?</text><g transform="translate(' + (x + 56) + ' ' + (y - 104) + ')"><rect x="-14" y="-4" width="28" height="22" rx="5" fill="#6A4BC4"/><path d="M-8-4v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#6A4BC4" stroke-width="4"/></g>' },
+];
+const WLORDER = ['fog', 'tales', 'name', 'karou', 'sound', 'market', 'cinema'];
+let wlSel = 'sound';
+const wlPos = (r) => [r.x + r.w * .36, r.y - 6];
+function renderMap() {
+  const pts = WLORDER.map((id) => WL.find((r) => r.id === id)).map((r) => [r.x, r.y + r.w * .2]);
+  let d = 'M' + pts[0].join(' ');
+  for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2; d += 'C' + (p1[0] + (p2[0] - p0[0]) / 6) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6) + ' ' + p2[0] + ' ' + p2[1]; }
+  let s = '<g opacity=".7"><ellipse cx="330" cy="70" rx="46" ry="16" fill="#fff"/><ellipse cx="360" cy="60" rx="30" ry="16" fill="#fff"/><ellipse cx="690" cy="230" rx="40" ry="13" fill="#fff"/><ellipse cx="720" cy="222" rx="24" ry="13" fill="#fff"/><ellipse cx="80" cy="470" rx="42" ry="14" fill="#fff"/></g>';
+  s += [[40, 300], [960, 300], [600, 600], [250, 30], [700, 40], [980, 600], [560, 470]].map(([x, y], i) => STAR(x, y, 7 + (i % 3) * 2, '#fff', 'wl-tw')).join('');
+  s += '<path class="wl-path" d="' + d + '" fill="none" stroke="#fff" stroke-width="6" opacity=".85"/>';
+  WL.forEach((r) => {
+    const { x, y, w, top, side } = r, h = w * .17, nm = L(r.vi[0], r.en[0]), lw = Math.round(nm.length * 10.5 + 36);
+    s += '<g class="rg' + (r.id === wlSel ? ' on' : '') + '" data-rg="' + r.id + '" tabindex="0" role="button" aria-pressed="' + (r.id === wlSel) + '" aria-label="' + esc(nm) + '">';
+    s += '<ellipse cx="' + x + '" cy="' + (y + w * .5) + '" rx="' + w * .4 + '" ry="' + w * .055 + '" fill="#2B2340" opacity=".10"/><g class="isl">';
+    s += '<path d="M' + (x - w / 2) + ' ' + y + 'Q' + (x - w * .44) + ' ' + (y + w * .34) + ' ' + x + ' ' + (y + w * .4) + 'Q' + (x + w * .44) + ' ' + (y + w * .34) + ' ' + (x + w / 2) + ' ' + y + 'Z" fill="' + side + '"/>';
+    s += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + w / 2 + '" ry="' + h + '" fill="' + top + '"/><ellipse cx="' + (x - w * .14) + '" cy="' + (y - h * .32) + '" rx="' + w * .24 + '" ry="' + h * .38 + '" fill="#fff" opacity=".28"/>';
+    s += r.deco(x, y, w) + '</g>';
+    s += '<g class="lb"><rect x="' + (x - lw / 2) + '" y="' + (y + w * .4 + 6) + '" width="' + lw + '" height="40" rx="20"/><text x="' + x + '" y="' + (y + w * .4 + 33) + '" text-anchor="middle">' + esc(nm) + '</text></g></g>';
+  });
+  const [mx, my] = wlPos(WL.find((r) => r.id === wlSel));
+  s += '<image id="wlMe" href="assets/c/zumi-s.webp" x="-30" y="-52" width="60" height="52" style="transform:translate(' + mx + 'px,' + my + 'px)"/>';
+  $('#wlSvg').innerHTML = s;
+  $('#wlChips').innerHTML = WL.map((r) => '<button data-rgc="' + r.id + '" aria-pressed="' + (r.id === wlSel) + '">' + esc(L(r.vi[0], r.en[0])) + '</button>').join('');
+  renderWlCard(false);
+}
+function renderWlCard(anim) {
+  const r = WL.find((x) => x.id === wlSel), i = WL.indexOf(r);
+  const cta = r.cta.map(([to, vi, en], j) => to === 'gf' ? '<button class="btn' + (j ? ' ghost' : '') + '" data-gf>' + esc(L(vi, en)) + '</button>' : '<a class="btn' + (j ? ' ghost' : '') + '" href="' + to + '">' + esc(L(vi, en)) + '</a>').join('');
+  const pros = r.pros.map(byId).filter(Boolean);
+  $('#wlCard').innerHTML = '<div class="' + (anim ? 'wl-in' : '') + '" style="display:flex;flex-direction:column;gap:12px"><span class="no">' + L('Vùng đất ', 'Land ') + (i + 1) + '/' + WL.length + (r.lock ? L(' · Chưa mở khoá', ' · Locked') : '') + '</span><h3>' + esc(L(r.vi[0], r.en[0])) + '</h3>'
+    + '<div class="wl-q" style="background:' + r.bg + '">“' + esc(L(r.q[0], r.q[1])) + '”<small>' + esc(lang === 'en' ? r.q[0] : r.q[1]) + '</small></div><p>' + esc(L(r.vi[1], r.en[1])) + '</p><div class="wl-cta">' + cta + '</div>'
+    + (pros.length ? '<div class="wl-pros"><h4>' + L('Quà từ vùng đất này', 'Gifts from this land') + '</h4>' + pros.map((p) => '<button class="wl-pro" data-open="' + p.id + '">' + thumb(p) + '<span>' + esc(F(p, 'name')) + '<small>' + money(p.price) + '</small></span></button>').join('') + '</div>' : '') + '</div>';
+}
+function selectRegion(id) {
+  if (id === wlSel) return; const from = wlPos(WL.find((r) => r.id === wlSel)), r = WL.find((x) => x.id === id), to = wlPos(r);
+  wlSel = id;
+  document.querySelectorAll('.rg').forEach((g) => { g.classList.toggle('on', g.dataset.rg === id); g.setAttribute('aria-pressed', g.dataset.rg === id); });
+  document.querySelectorAll('[data-rgc]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.rgc === id));
+  const me = $('#wlMe'), midY = Math.min(from[1], to[1]) - 90;
+  me.style.transform = 'translate(' + to[0] + 'px,' + to[1] + 'px)';
+  if (!RM && me.animate) me.animate([{ transform: 'translate(' + from[0] + 'px,' + from[1] + 'px)' }, { transform: 'translate(' + (from[0] + to[0]) / 2 + 'px,' + midY + 'px) rotate(' + (to[0] > from[0] ? 12 : -12) + 'deg)' }, { transform: 'translate(' + to[0] + 'px,' + to[1] + 'px)' }], { duration: 900, easing: 'cubic-bezier(.45,0,.3,1)' });
+  playTone(r.lock ? 330 : 520 + WL.indexOf(r) * 60, .25, 'sine', .18);
+  renderWlCard(true);
+  const c = document.querySelector('[data-rgc="' + id + '"]'); if (c) c.scrollIntoView({ block: 'nearest', inline: 'center', behavior: RM ? 'auto' : 'smooth' });
+}
+$('#wlSvg').addEventListener('click', (e) => { const g = e.target.closest('.rg'); if (g) selectRegion(g.dataset.rg); });
+$('#wlSvg').addEventListener('keydown', (e) => { const g = e.target.closest('.rg'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectRegion(g.dataset.rg); } });
+$('#wlChips').addEventListener('click', (e) => { const b = e.target.closest('[data-rgc]'); if (b) selectRegion(b.dataset.rgc); });
+
+/* ---------- Âm thanh dùng chung ---------- */
+function playTone(f, dur, type, vol, t0, glide) {
+  const a = ac(); if (!a) return; const t = (t0 || a.currentTime), o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (glide) o.frequency.exponentialRampToValueAtTime(f * glide, t + Math.min(dur, .25));
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime((vol || .25) * VOL, t + .015); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05); return o;
+}
+
+/* ---------- Phòng màu của bé ---------- */
+const pm = { c: $('#pmC'), parts: [], on: false, stream: null, an: null, td: null, fd: null, lvl: 0, hue: 270, tone: null, run: false, vis: false, drew: false };
+pm.x = pm.c.getContext('2d'); pm.p = document.createElement('canvas'); pm.p.width = 1200; pm.p.height = 900; pm.px = pm.p.getContext('2d');
+pm.z = new Image(); pm.z.src = 'assets/c/zumi.webp';
+const hueOf = (f) => 10 + 260 * Math.max(0, Math.min(1, Math.log2(f / 130) / Math.log2(1050 / 130)));
+const PMCH = [['Hát chữ “a” thật trầm', 'Sing “ahh” really low', 'Màu nào hiện ra nhỉ?', 'Which color appears?'], ['Huýt sáo hoặc hát thật cao', 'Whistle or sing really high', 'Có phải màu xanh tím không?', 'Is it blue and purple?'], ['Vỗ tay ba cái thật to', 'Clap three times, loudly', 'Mỗi tiếng vỗ là một chùm pháo hoa', 'Each clap is a firework'], ['Thì thầm tên của con', 'Whisper your name', 'Âm thanh nhỏ vẽ nét mảnh', 'Quiet sounds draw thin lines'], ['Hát từ thấp lên cao: Đô Rê Mi', 'Sing low to high: Do Re Mi', 'Xem màu đổi dần như cầu vồng', 'Watch the rainbow appear'], ['Kêu “meo meo” như mèo con', 'Meow like a kitten', 'Mèo con có màu gì?', 'What color is a kitten?']];
+let pmChI = 0;
+const renderPmCh = () => { const c = PMCH[pmChI]; $('#pmChT').textContent = L(c[0], c[1]) + ' · ' + L(c[2], c[3]); };
+function pmBg(ctx) { ctx.fillStyle = '#FFFBF5'; ctx.fillRect(0, 0, 1200, 900); ctx.fillStyle = 'rgba(106,75,196,.07)'; for (let y = 30; y < 900; y += 44) for (let x = (y / 44 % 2) * 22 + 20; x < 1200; x += 44) { ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill(); } }
+pmBg(pm.px);
+function spawn(x, y, hue, n, sp, w) {
+  for (let i = 0; i < n && pm.parts.length < 700; i++) { const a = Math.random() * Math.PI * 2, v = sp * (.5 + Math.random()); pm.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, h: hue + (Math.random() * 24 - 12), w: w * (.6 + Math.random() * .7), life: 50 + Math.random() * 70, s: Math.random() * 6, cu: (Math.random() < .5 ? -1 : 1) * (.02 + Math.random() * .05) }); }
+}
+function pmFrame(ts) {
+  const t = ts / 1000;
+  if (pm.on && pm.an) {
+    pm.an.getFloatTimeDomainData(pm.td); let rms = 0; for (let i = 0; i < pm.td.length; i++) rms += pm.td[i] * pm.td[i]; rms = Math.sqrt(rms / pm.td.length);
+    pm.lvl += (Math.min(1, rms * 9) - pm.lvl) * .35;
+    if (rms > .012) {
+      pm.an.getFloatFrequencyData(pm.fd); const bw = pm.an.context.sampleRate / pm.an.fftSize; let bi = 0, bv = -1e9;
+      for (let i = Math.floor(90 / bw); i < Math.min(pm.fd.length, 1400 / bw); i++) if (pm.fd[i] > bv) { bv = pm.fd[i]; bi = i; }
+      if (bi) pm.hue += (hueOf(bi * bw) - pm.hue) * .25;
+      const ang = t * 1.7; spawn(600 + Math.cos(ang) * 60, 470 + Math.sin(ang) * 40, pm.hue, 1 + Math.round(pm.lvl * 6), 3 + pm.lvl * 9, 6 + pm.lvl * 26);
+      if (!pm.drew) { pm.drew = true; $('#pmTip').classList.add('off'); }
+    }
+    $('#pmLv').style.width = Math.round(pm.lvl * 100) + '%';
+  }
+  const p = pm.px; p.lineCap = 'round';
+  for (let i = pm.parts.length - 1; i >= 0; i--) {
+    const q = pm.parts[i], ox = q.x, oy = q.y, ca = Math.cos(q.cu), sa = Math.sin(q.cu), vx = q.vx * ca - q.vy * sa; q.vy = q.vx * sa + q.vy * ca; q.vx = vx;
+    q.vx *= .985; q.vy *= .985; q.x += q.vx; q.y += q.vy; q.w *= .975; q.life--;
+    p.strokeStyle = 'hsla(' + q.h + ',82%,' + (60 + Math.sin(q.s + t * 3) * 6) + '%,.55)'; p.lineWidth = q.w; p.beginPath(); p.moveTo(ox, oy); p.lineTo(q.x, q.y); p.stroke();
+    if (q.life <= 0 || q.w < .6) pm.parts.splice(i, 1);
+  }
+  const x = pm.x; x.drawImage(pm.p, 0, 0);
+  const bs = 1 + pm.lvl * .22 + (RM ? 0 : Math.sin(t * 2) * .015), zw = 250 * bs, zh = zw * 488 / 560;
+  if (pm.on || pm.tone) { const gr = x.createRadialGradient(600, 450, 20, 600, 450, 220 + pm.lvl * 140); gr.addColorStop(0, 'hsla(' + pm.hue + ',85%,65%,.45)'); gr.addColorStop(1, 'hsla(' + pm.hue + ',85%,65%,0)'); x.fillStyle = gr; x.fillRect(0, 0, 1200, 900); }
+  if (pm.z.complete && pm.z.naturalWidth) x.drawImage(pm.z, 600 - zw / 2, 450 - zh / 2 + (RM ? 0 : Math.sin(t * 1.6) * 6), zw, zh);
+  if (pm.vis || pm.on || pm.parts.length) requestAnimationFrame(pmFrame); else pm.run = false;
+}
+function pmKick() { if (!pm.run) { pm.run = true; requestAnimationFrame(pmFrame); } }
+new IntersectionObserver((es) => { pm.vis = es[0].isIntersecting; if (pm.vis) pmKick(); }).observe(pm.c);
+pm.z.onload = pmKick;
+async function pmMic() {
+  if (pm.on) { pmStop(); return; }
+  const a = ac(); if (!a || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(L('Máy này chưa dùng được micro. Bé kéo ngón tay trên khung để vẽ nhé!', 'The mic is not available here. Drag your finger on the canvas to paint!')); return; }
+  try {
+    pm.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
+    const src = a.createMediaStreamSource(pm.stream); pm.an = a.createAnalyser(); pm.an.fftSize = 2048; pm.an.smoothingTimeConstant = .6; src.connect(pm.an);
+    pm.td = new Float32Array(pm.an.fftSize); pm.fd = new Float32Array(pm.an.frequencyBinCount); pm.on = true;
+    $('#pmMic').setAttribute('aria-pressed', 'true'); $('#pmMicT').textContent = L('ZUMI đang nghe… bấm để dừng', 'ZUMI is listening… tap to stop'); $('#pmTip').textContent = L('Hát, nói hoặc vỗ tay thử xem!', 'Sing, talk or clap!'); $('#pmTip').classList.remove('off'); pmKick();
+  } catch (e) { toast(L('Chưa mở được micro. Mẹ cho phép micro trên trình duyệt, hoặc bé kéo ngón tay để vẽ nhé!', 'Could not open the mic. Allow it in your browser, or drag your finger to paint!')); }
+}
+function pmStop() { pm.on = false; if (pm.stream) pm.stream.getTracks().forEach((k) => k.stop()); pm.stream = null; pm.an = null; pm.lvl = 0; $('#pmLv').style.width = '0'; $('#pmMic').setAttribute('aria-pressed', 'false'); $('#pmMicT').textContent = L('Bật micro để vẽ', 'Turn on the mic to paint'); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && pm.on) pmStop(); });
+const pmPt = (e) => { const r = pm.c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1200, (e.clientY - r.top) / r.height * 900]; };
+const fOfY = (y) => 1000 * Math.pow(140 / 1000, y / 900);
+pm.c.addEventListener('pointerdown', (e) => {
+  const a = ac(); if (!a) return; pm.c.setPointerCapture(e.pointerId); const [x, y] = pmPt(e), f = fOfY(y);
+  const o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2;
+  g.gain.setValueAtTime(0, a.currentTime); g.gain.linearRampToValueAtTime(.16 * VOL, a.currentTime + .05); o.connect(g); o2.connect(g); g.connect(a.destination); o.start(); o2.start();
+  pm.tone = { o, o2, g }; pm.hue = hueOf(f); spawn(x, y, pm.hue, 14, 6, 18); pm.last = [x, y]; if (!pm.drew) { pm.drew = true; $('#pmTip').classList.add('off'); } pmKick();
+});
+pm.c.addEventListener('pointermove', (e) => {
+  if (!pm.tone) return; const [x, y] = pmPt(e), f = fOfY(y), a = ac(); pm.tone.o.frequency.setTargetAtTime(f, a.currentTime, .03); pm.tone.o2.frequency.setTargetAtTime(f * 2, a.currentTime, .03);
+  pm.hue = hueOf(f); const d = Math.hypot(x - pm.last[0], y - pm.last[1]); spawn(x, y, pm.hue, Math.min(6, 1 + d / 12), 2 + d / 14, 10 + Math.min(20, d / 3)); pm.last = [x, y];
+});
+const pmUp = () => { if (!pm.tone) return; const a = ac(), { o, o2, g } = pm.tone; g.gain.setTargetAtTime(0, a.currentTime, .08); o.stop(a.currentTime + .5); o2.stop(a.currentTime + .5); pm.tone = null; };
+pm.c.addEventListener('pointerup', pmUp); pm.c.addEventListener('pointercancel', pmUp);
+function pmSave() {
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 1000; const x = c.getContext('2d');
+  x.fillStyle = '#FFFBF5'; x.fillRect(0, 0, 1200, 1000); x.drawImage(pm.c, 0, 0);
+  x.fillStyle = '#2B2340'; x.fillRect(0, 900, 1200, 100); x.fillStyle = '#fff'; x.font = '700 38px "Baloo 2", sans-serif'; x.fillText(L('Tranh âm thanh của bé', 'My sound painting'), 40, 962);
+  x.font = '500 22px "Be Vietnam Pro", sans-serif'; x.textAlign = 'right'; x.fillStyle = '#CFC6E2'; x.fillText('BIMORA Little Cosmos · ' + new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : 'vi-VN'), 1160, 960);
+  dl(c, 'tranh-am-thanh-bimora.png');
+}
+function dl(c, name) { c.toBlob((b) => { if (!b) return; const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast(L('Đã tải về máy!', 'Saved to your device!')); }, 'image/png'); }
+
+/* ---------- Bài hát tên bé ---------- */
+const NB_COL = ['#F07A6A', '#FF9F5A', '#F5B800', '#7CC25A', '#3DBFAE', '#3EA2E0', '#6A7BE0', '#8E6BD8', '#C66BC9', '#F07AA8'];
+const NB_F = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880];
+const NB_SOL = ['Đô', 'Rê', 'Mi', 'Son', 'La'], NB_EN = ['C', 'D', 'E', 'G', 'A'];
+let nbName = '', nbTimers = [];
+function nbParse(name) {
+  return Array.from(name.normalize('NFC')).map((ch) => {
+    if (/\s/.test(ch)) return { sp: true };
+    const dd = ch.normalize('NFD'), base = dd[0].toLowerCase().replace('đ', 'd'), mk = dd.slice(1);
+    let i = /[a-z]/.test(base) ? base.charCodeAt(0) - 97 : /[0-9]/.test(base) ? +base : base.charCodeAt(0);
+    const n = i % 10, vow = /[aeiouy]/.test(base);
+    const tone = mk.includes('\u0301') ? 'up' : mk.includes('\u0300') ? 'down' : (mk.includes('\u0309') || mk.includes('\u0303')) ? 'wob' : mk.includes('\u0323') ? 'short' : '';
+    return { ch, n, c: NB_COL[n], f: NB_F[n], dur: tone === 'short' ? .5 : vow ? 1.5 : 1, tone };
+  }).filter((x, i, a) => !(x.sp && (i === 0 || a[i - 1].sp)));
+}
+function nbDraw(name) {
+  const c = $('#nbC'), x = c.getContext('2d'), N = nbParse(name || 'ZUMI').filter((n) => !n.sp), W = 1080, H = 1920;
+  const tint = (hex, k) => { const v = parseInt(hex.slice(1), 16), r = v >> 16, g = v >> 8 & 255, b = v & 255; return 'rgb(' + Math.round(r + (255 - r) * k) + ',' + Math.round(g + (255 - g) * k) + ',' + Math.round(b + (255 - b) * k) + ')'; };
+  const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, tint(N[0].c, .82)); gr.addColorStop(1, tint(N[N.length - 1].c, .78)); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 70; i++) { const sx = (i * 397) % W, sy = (i * 733) % H; x.beginPath(); x.arc(sx, sy, 3 + (i % 4), 0, 7); x.fill(); }
+  x.textAlign = 'center'; x.fillStyle = '#534A66'; x.font = '600 40px "Be Vietnam Pro", sans-serif'; x.fillText(L('BÀI HÁT CỦA', 'THE SONG OF'), W / 2, 250);
+  const nm = (name || 'ZUMI').trim(); let fs = 170; x.font = '800 ' + fs + 'px "Baloo 2", sans-serif'; while (x.measureText(nm).width > W - 140 && fs > 70) { fs -= 8; x.font = '800 ' + fs + 'px "Baloo 2", sans-serif'; }
+  x.fillStyle = '#2B2340'; x.fillText(nm, W / 2, 250 + fs * .95);
+  const cx = W / 2, cy = 960, n = N.length;
+  N.forEach((q, i) => {
+    const rx = 150 + (i + 1) * (300 / n), ry = rx * (.28 + (q.n % 3) * .06), rot = (q.n * 36 + i * 23) * Math.PI / 180;
+    x.save(); x.translate(cx, cy); x.rotate(rot); x.strokeStyle = q.c; x.globalAlpha = .55; x.lineWidth = 10; x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); x.stroke();
+    x.globalAlpha = 1; const a = (q.n * 36 + i * 50) * Math.PI / 180, px = Math.cos(a) * rx, py = Math.sin(a) * ry; x.fillStyle = q.c; x.beginPath(); x.arc(px, py, 38 + (q.dur > 1 ? 10 : 0), 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.font = '800 44px "Baloo 2", sans-serif'; x.textBaseline = 'middle'; x.save(); x.translate(px, py); x.rotate(-rot); x.fillText(q.ch.toUpperCase(), 0, 2); x.restore(); x.restore(); x.textBaseline = 'alphabetic';
+  });
+  const zi = $('#nbZ'); if (zi.complete && zi.naturalWidth) { const zw = 400, zh = zw * 488 / 560; x.drawImage(zi, cx - zw / 2, cy - zh / 2, zw, zh); }
+  const sw = Math.min(90, 880 / n), sx = W / 2 - sw * (n - 1) / 2;
+  x.strokeStyle = 'rgba(43,35,64,.18)'; x.lineWidth = 3; for (let l = 0; l < 5; l++) { x.beginPath(); x.moveTo(90, 1450 + l * 30); x.lineTo(W - 90, 1450 + l * 30); x.stroke(); }
+  N.forEach((q, i) => { const px = sx + i * sw, py = 1570 - q.n * 13; x.fillStyle = q.c; x.beginPath(); x.ellipse(px, py, sw * .32, sw * .26, -.3, 0, 7); x.fill(); x.fillStyle = '#2B2340'; x.font = '700 44px "Be Vietnam Pro", sans-serif'; x.fillText(q.ch.toUpperCase(), px, 1680); });
+  x.font = '600 32px "Be Vietnam Pro", sans-serif'; x.fillStyle = '#534A66'; x.fillText('BIMORA Little Cosmos · WONDERBITS', W / 2, 1810);
+}
+function nbChips(name) {
+  $('#nbL').innerHTML = nbParse(name).map((q, i) => q.sp ? '<span class="sp" data-i="' + i + '"></span>' : '<span data-i="' + i + '" style="background:' + q.c + '">' + esc(q.ch.toUpperCase()) + '<small>' + (lang === 'en' ? NB_EN[q.n % 5] : NB_SOL[q.n % 5]) + (q.n > 4 ? '′' : '') + '</small></span>').join('');
+}
+function nbSet(name) { nbName = name.trim().slice(0, 18); nbChips(nbName || 'ZUMI'); nbDraw(nbName); }
+function nbPlay() {
+  nbTimers.forEach(clearTimeout); nbTimers = []; const a = ac(); if (!a) return; const N = nbParse(nbName || 'ZUMI'), u = .26; let t = a.currentTime + .08, off = 0;
+  N.forEach((q, i) => {
+    const d = (q.sp ? 1 : q.dur) * u;
+    if (!q.sp) {
+      const g0 = q.tone === 'up' ? Math.pow(2, -3 / 12) : q.tone === 'down' ? Math.pow(2, 3 / 12) : 1, f0 = q.f * g0;
+      const o = playTone(f0, d + .45, 'triangle', .22, t, g0 !== 1 ? 1 / g0 : 0); playTone(q.f * 2, d * .8, 'sine', .07, t);
+      if (o && q.tone === 'wob') { const l = a.createOscillator(), lg = a.createGain(); l.frequency.value = 9; lg.gain.value = q.f * .03; l.connect(lg).connect(o.frequency); l.start(t); l.stop(t + d + .5); }
+      nbTimers.push(setTimeout(() => {
+        const s = $('#nbL [data-i="' + i + '"]'); if (s) { s.classList.add('on'); setTimeout(() => s.classList.remove('on'), Math.max(180, d * 900)); }
+        const z = $('#nbZ'); an(z, [{ transform: 'scale(1)' }, { transform: 'scale(1.12,.92) translateY(4px)' }, { transform: 'scale(1)' }], { duration: 260, fill: 'none' });
+        const ph = $('#nbPh'), rg = document.createElement('i'); rg.className = 'nb-ring'; rg.style.cssText = 'left:' + (30 + Math.random() * 40) + '%;top:' + (35 + Math.random() * 25) + '%;border-color:' + q.c; ph.appendChild(rg); setTimeout(() => rg.remove(), 1100);
+      }, off * 1000));
+    }
+    t += d; off += d;
+  });
+  [261.63, 329.63, 392].forEach((f) => playTone(f, 1.6, 'sine', .09, t + .05));
+}
+async function nbShare() {
+  const url = location.origin + location.pathname + '#ten=' + encodeURIComponent(nbName || 'ZUMI');
+  try { await navigator.clipboard.writeText(url); toast(L('Đã sao chép link! Gửi cho ông bà nghe thử nhé.', 'Link copied! Send it to grandma and grandpa.')); } catch (e) { toast(url); }
+  history.replaceState(null, '', '#ten=' + encodeURIComponent(nbName || 'ZUMI'));
+}
+$('#nbF').addEventListener('submit', (e) => { e.preventDefault(); nbSet($('#nbI').value); nbPlay(); });
+$('#nbI').addEventListener('input', () => nbSet($('#nbI').value));
+$('#nbN').addEventListener('submit', async (e) => {
+  e.preventDefault(); const v = $('#nbNI').value.trim(), m = $('#nbE'); m.style.color = '';
+  if (v.length < 6) { m.textContent = L('Mẹ nhập số điện thoại hoặc email giúp BIMORA nhé.', 'Please enter a phone number or email.'); return; }
+  const b = $('#nbN .btn'); b.disabled = true; const ok = await sendForm('notify', { tale: 'Họa tiết tên bé: ' + (nbName || 'ZUMI'), contact: v, lang });
+  if (ok) { $('#nbN').remove(); m.style.color = 'var(--teal)'; m.textContent = L('Đã ghi nhận! BIMORA sẽ báo mẹ khi mở đặt in họa tiết “', 'Got it! We will tell you when “') + (nbName || 'ZUMI') + L('”.', '” pattern gifts open.'); confetti(); }
+  else { b.disabled = false; m.textContent = L('Chưa gửi được tự động. Mẹ thử lại sau hoặc nhắn BIMORA qua fanpage nhé.', 'This could not be sent. Please try again later or message our page.'); }
+});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => nbDraw(nbName));
+$('#nbZ').addEventListener('load', () => nbDraw(nbName));
+
+/* ---------- Tìm quà trong 30 giây ---------- */
+const GFQ = [
+  { k: 'age', q: ['Bé nhà mình bao nhiêu tuổi?', 'How old is your little one?'], s: ['ZUMI sẽ chỉ gợi ý những món an toàn cho độ tuổi này.', 'ZUMI only suggests what is safe for this age.'], o: [['0-2', '0–2 tuổi', '0–2 years', 'Chạm, nghe, cảm nhận', 'Touch, listen, feel'], ['3-5', '3–5 tuổi', '3–5 years', 'Hỏi và khám phá', 'Ask and explore'], ['6+', '6 tuổi trở lên', '6 years and up', 'Sáng tạo, kể chuyện', 'Create and tell stories']] },
+  { k: 'bud', q: ['Mẹ định chi khoảng bao nhiêu?', 'What is your budget?'], s: ['Giá trên web hiện là giá mẫu.', 'Prices on this site are sample prices.'], o: [['lo', 'Dưới 300.000 ₫', 'Under 300,000 ₫', 'Quà nhỏ xinh', 'A sweet little gift'], ['mid', '300.000 – 600.000 ₫', '300,000 – 600,000 ₫', 'Món quà vừa vặn', 'Just right'], ['hi', 'Trên 600.000 ₫', 'Over 600,000 ₫', 'Hộp quà, combo', 'Gift boxes and sets'], ['any', 'Chưa chắc', 'Not sure yet', 'ZUMI chọn giúp', 'Let ZUMI decide']] },
+  { k: 'occ', q: ['Quà cho dịp gì?', 'What is the occasion?'], s: ['Chọn điều mẹ mong nhất cho bé.', 'Pick what matters most.'], o: [['bday', 'Sinh nhật', 'Birthday', 'Mở quà là reo lên', 'A big wow moment'], ['sleep', 'Giờ đi ngủ êm', 'Calm bedtime', 'Đèn, nhạc và ôm ấp', 'Lights, music and cuddles'], ['learn', 'Học mà chơi', 'Play and learn', 'Song ngữ, khám phá', 'Bilingual discovery'], ['collect', 'Sưu tầm', 'Collecting', 'Hộp mù, săn mẫu bí mật', 'Blind boxes and secrets'], ['tet', 'Lễ, Tết', 'Holidays', 'Quà biếu đẹp, đủ bộ', 'A full, pretty set']] },
+];
+const GF_OCC = { bday: { gift: 4, kplush: 3, music: 3, kexplore: 2, bag: 2, plush: 3, kbox: 1 }, sleep: { lamp: 6, music: 4, plush: 3, kplush: 3 }, learn: { cards: 5, journal: 4, kexplore: 5, stacker: 4 }, collect: { kbox: 6, kcombo: 6, kplush: 2 }, tet: { gift: 6, kcombo: 3, bag: 3, lamp: 2, music: 2 } };
+const GF_BUD = { lo: [0, 300000], mid: [300000, 600000], hi: [600000, 1e9], any: [0, 1e9] };
+let gfA = {}, gfStep = 0;
+function gfPick() {
+  const [lo, hi] = GF_BUD[gfA.bud], occ = GF_OCC[gfA.occ];
+  const pool = P.filter((p) => gfA.age === '0-2' ? p.tags.includes('0-2') : !p.tags.includes('0-2') || p.tags.length > 1);
+  const sc = pool.map((p) => { let s = 0; if (p.tags.includes(gfA.age)) s += 5; else if (gfA.age === '6+' && p.tags.includes('3-5')) s += 2; else s -= 4; const inB = p.price >= lo && p.price <= hi; s += inB ? 4 : -Math.min(6, Math.abs(p.price - (p.price < lo ? lo : hi)) / 120000); s += occ[p.id] || 0; return { p, s, inB }; });
+  return sc.sort((a, b) => b.s - a.s).slice(0, 3);
+}
+function gfWhy(r) {
+  const w = [], ag = GFQ[0].o.find((o) => o[0] === gfA.age), oc = GFQ[2].o.find((o) => o[0] === gfA.occ);
+  if (r.p.tags.includes(gfA.age)) w.push(L('Hợp bé ', 'Great for ') + L(ag[1], ag[2]).replace(/^(\d)/, '$1'));
+  if (r.inB && gfA.bud !== 'any') w.push(L('Vừa ngân sách', 'Within budget'));
+  if ((GF_OCC[gfA.occ][r.p.id] || 0) >= 3) w.push(L('Rất hợp dịp ', 'Perfect for ') + L(oc[1], oc[2]).toLowerCase());
+  if (r.p.char === 'karou') w.push(L('Có Karou', 'Featuring Karou')); else w.push(L('Có ZUMI', 'Featuring ZUMI'));
+  return w;
+}
+function renderGf() {
+  const head = '<button class="x pdx" data-close aria-label="' + L('Đóng', 'Close') + '">' + X + '</button><div class="gf-in"><div class="gf-pg" aria-hidden="true">' + [0, 1, 2, 3].map((i) => '<i class="' + (i <= gfStep ? 'on' : '') + '"></i>').join('') + '</div>';
+  if (gfStep < 3) {
+    const g = GFQ[gfStep];
+    $('#gf').innerHTML = head + '<small style="color:var(--pri);font-weight:600">' + L('Câu ', 'Question ') + (gfStep + 1) + '/3</small><h3 id="gfH" tabindex="-1">' + esc(L(g.q[0], g.q[1])) + '</h3><p>' + esc(L(g.s[0], g.s[1])) + '</p><div class="gf-o">' + g.o.map((o) => '<button data-gfa="' + o[0] + '"><b>' + esc(L(o[1], o[2])) + '</b><small>' + esc(L(o[3], o[4])) + '</small></button>').join('') + '</div>' + (gfStep ? '<button class="gf-back" data-gfb>← ' + L('Quay lại', 'Back') + '</button>' : '') + '</div>';
+  } else {
+    const R = gfPick(), [top, ...alts] = R, tp = top.p, sum = R.reduce((s, r) => s + r.p.price, 0);
+    $('#gf').innerHTML = head + '<div class="gf-z"><img src="assets/c/zumi-s.webp" width="96" height="84" alt=""><div><small style="color:var(--pri);font-weight:600">' + L('ZUMI đã chọn xong!', 'ZUMI has picked!') + '</small><br><b id="gfH" tabindex="-1">' + L('Món hợp với bé nhất là…', 'The best match for your child is…') + '</b></div></div>'
+      + '<div class="gf-top">' + thumb(tp) + '<div><h4>' + esc(F(tp, 'name')) + '</h4><div class="pr">' + money(tp.price) + '</div><div class="gf-why">' + gfWhy(top).map((w) => '<span>' + esc(w) + '</span>').join('') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-add="' + tp.id + '">' + L('Thêm vào giỏ', 'Add to cart') + '</button><button class="btn ghost" data-open="' + tp.id + '">' + L('Xem chi tiết', 'Details') + '</button></div></div></div>'
+      + '<h4 style="margin:16px 0 0;font-size:14px">' + L('Hai lựa chọn khác', 'Two more ideas') + '</h4><div class="gf-alts">' + alts.map((r) => '<div class="gf-alt">' + thumb(r.p) + '<div>' + esc(F(r.p, 'name')) + '<small>' + money(r.p.price) + '</small></div><button class="btn ghost" data-open="' + r.p.id + '" aria-label="' + esc(L('Xem ', 'View ') + F(r.p, 'name')) + '">' + L('Xem', 'View') + '</button></div>').join('') + '</div>'
+      + '<div class="gf-end"><button class="btn" data-gfall>' + L('Thêm cả 3 món · ', 'Add all 3 · ') + money(sum) + '</button><button class="btn ghost" data-gfr>' + L('Chọn lại', 'Start over') + '</button></div></div>';
+  }
+  const h = $('#gfH'); if (h) h.focus();
+}
+function openGf() { gfA = {}; gfStep = 0; renderGf(); open('#gfOv'); $('#gfH').focus(); }
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button, a'); if (!t) return; const ds = t.dataset;
+  if ('gf' in ds) { e.preventDefault(); openGf(); return; }
+  if (ds.gfa) { gfA[GFQ[gfStep].k] = ds.gfa; gfStep++; renderGf(); playTone(600 + gfStep * 120, .2, 'sine', .15); if (gfStep === 3 && !RM) confetti(); return; }
+  if ('gfb' in ds) { gfStep = Math.max(0, gfStep - 1); renderGf(); return; }
+  if ('gfr' in ds) { gfA = {}; gfStep = 0; renderGf(); return; }
+  if ('gfall' in ds) { gfPick().forEach((r) => addItem(r.p.id, 1, t)); closeAll(); renderCart(); open('#cartOv'); return; }
+  if (ds.tv) { todForced = ds.tv === todOf(new Date().getHours()) ? null : ds.tv; renderTod(); return; }
+  if (t.id === 'bedBtn') { setBed(!bed); return; }
+  if (t.id === 'bedX') { $('#bedCard').hidden = true; return; }
+  if (ds.tale && t.closest('#bedCard')) { $('#bedCard').hidden = true; return; }
+  if (t.id === 'pmMic') { pmMic(); return; }
+  if (t.id === 'pmClr') { pm.parts.length = 0; pmBg(pm.px); pmKick(); return; }
+  if (t.id === 'pmSave') { pmSave(); return; }
+  if (t.id === 'pmChB') { pmChI = (pmChI + 1) % PMCH.length; renderPmCh(); return; }
+  if (t.id === 'nbSave') { nbDraw(nbName); dl($('#nbC'), 'bai-hat-ten-' + (norm(nbName || 'zumi').replace(/[^a-z0-9]+/g, '-') || 'be') + '.png'); return; }
+  if (t.id === 'nbShare') { nbShare(); return; }
+});
+function renderFeat() { renderTod(); renderMap(); renderPmCh(); nbSet($('#nbI').value); if (!pm.on) $('#pmMicT').textContent = L('Bật micro để vẽ', 'Turn on the mic to paint'); }
+
+function route() { const h = location.hash; if (h.startsWith('#sp-') && byId(h.slice(4))) showProduct(h.slice(4)); if (h.startsWith('#ten=')) { let n = ''; try { n = decodeURIComponent(h.slice(5)); } catch (e) {} $('#nbI').value = n.slice(0, 18); nbSet(n); setTimeout(() => $('#ten-be').scrollIntoView(), 60); } }
 window.addEventListener('hashchange', route);
 applyLang(); route();
 }

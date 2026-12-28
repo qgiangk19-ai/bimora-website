@@ -133,6 +133,20 @@ EN = {
 }
 
 
+EN.update({
+ 'hCta1':'Find a gift in 30 seconds','agGf':'Not sure? Find a gift in 30 seconds','todPrev':'See Wonderlandia at another time of day',
+ 'wlEb':'World map','wlTitle':'Explore Wonderlandia','wlLead':'Every land was born from a child’s question. Tap a land to see who lives there, what to play and which gifts it holds!','wlHint':'Tap a land','wlMapA':'Map of Wonderlandia',
+ 'pmEb':'Sound Studio','pmTitle':'Little Sound Studio','pmLead':'Sing, talk or clap, and ZUMI paints the sound into a picture. Low sounds make warm colors, high sounds make cool colors. No mic? Just drag a finger across the canvas.',
+ 'pmClr':'Start over','pmSave':'Download painting','pmLow':'Low','pmHigh':'High','pmChL':'Listen to one sound at a time','pmChB':'Another challenge',
+ 'pmPriv':'Sound is processed only on this device. Nothing is recorded or sent anywhere.','pmTip':'Drag your finger on the canvas to paint with sound','pmCvA':'Sound painting canvas',
+ 'nbEb':'Name Song','nbTitle':'Your child’s name is a song','nbLead':'Every letter is a note and a color. Vietnamese tone marks bend the notes: a rising mark lifts the note, a falling mark lowers it. Type a name to hear ZUMI sing it and get a pattern all of your own.',
+ 'nbIL':'Child’s name','nbIP':'Your child’s name, e.g. Bông','nbPlay':'Play the song','nbSave':'Download wallpaper','nbShare':'Copy song link',
+ 'nbPT':'Coming soon: your name pattern on gifts','nbPL':'Pillows, bags and journals printed with your child’s own song pattern. Leave a phone number or email and we will tell you when orders open.',
+ 'nbNL':'Phone number or email','nbNP':'Phone number or email','nbNB':'Notify me','nbCA':'Name song wallpaper',
+ 'bedH':'It’s bedtime','bedP':'The lights are on in Wonderlandia. Read “Stargazing Night” with ZUMI, then sleep tight!','bedRead':'Read the tale','bedLater':'Later',
+})
+
+
 FIGS = [['Chào buổi sáng','Good morning'],['Giờ học bài','Study time'],['Đọc sách','Reading'],['Bữa sáng','Breakfast'],['Uống sữa','Milk time'],['Đá bóng','Playing ball'],['Ăn vặt','Snack time'],['Đến trường','Off to school'],['Tô màu','Coloring'],['Khóc nhè','Teary moment'],['Ngủ gật','Sleepy head'],['Máy bay giấy','Paper airplane'],['Tưới cây','Watering'],['Ngày mưa','Rainy day'],['Bánh ngọt','Treat time'],['Bí mật: Gặp ZUMI','Secret: Meeting ZUMI']]
 DATA = {'TALES':[dict(t, svg=SCENES[t['id']]) for t in TALES],'FIGS':FIGS,'SHOP':SHOP,'P':P,'EN':EN,'AGES':AGES,'TIPS':TIPS,'FAQ':FAQ,'BORN':BORN}
 
